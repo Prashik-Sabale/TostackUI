@@ -1,0 +1,5 @@
+/* The playground's own Tailwind (unprefixed). It also shows the library working
+   alongside a host app that uses Tailwind itself. */
+@import 'tailwindcss' source('./');
+
+@custom-variant dark (&:where(.dark, .dark *));

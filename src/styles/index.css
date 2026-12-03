@@ -1,0 +1,20 @@
+/*
+ * tostack stylesheet — compiled to dist/styles.css.
+ *
+ * - No Preflight: a library must never reset the host app's base styles.
+ * - Prefix `tn`: utilities are written `tn:flex`, and theme variables become
+ *   `--tn-*`, so they never collide with the host app's own Tailwind build.
+ * - Cascade layers: any unlayered CSS in the host app wins over these rules,
+ *   which keeps the toasts easy to override.
+ * - source(none) + @source: only library files are scanned for classes,
+ *   never the playground.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(tn);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tn) source(none);
+
+@source '../';
+
+@import './theme.css';
+@import './toaster.css';

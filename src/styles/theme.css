@@ -1,0 +1,112 @@
+/*
+ * Design tokens for the light and dark themes.
+ *
+ * Components use generated utilities (tn:bg-toast, tn:text-toast-fg, ...).
+ * Those read the --tnv-* variables below, which follow the theme the <Toaster>
+ * sets (data-theme="light" | "dark"). Override any --tnv-* variable to restyle.
+ */
+@theme inline {
+  --color-toast: var(--tnv-bg);
+  --color-toast-solid: var(--tnv-solid);
+  --color-toast-fg: var(--tnv-fg);
+  --color-toast-muted: var(--tnv-muted);
+  --color-toast-border: var(--tnv-border);
+  --shadow-toast: var(--tnv-shadow);
+  --radius-toast: var(--tnv-radius);
+}
+
+@layer base {
+  [data-tostack] {
+    /* --tnv-solid is the opaque surface colour; --tnv-bg is what the toast paints
+       (the same, unless glass makes it translucent). */
+    --tnv-solid: #ffffff;
+    --tnv-bg: var(--tnv-solid);
+    --tnv-fg: hsl(0 0% 9%);
+    --tnv-muted: hsl(0 0% 40%);
+    --tnv-border: hsl(0 0% 92%);
+    --tnv-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+    --tnv-radius: 13px;
+
+    /* Liquid glass (opt-in with the `glass` prop). */
+    --tnv-glass-radius: 20px;
+    --tnv-glass-blur: 20px;
+    --tnv-glass-saturation: 160%;
+    --tnv-glass-brightness: 92%; /* dims what shows through, so white text stays readable */
+    --tnv-glass-tint: rgb(110 110 110);
+    --tnv-glass-opacity: 32%; /* how strongly the tint colours the glass */
+    --tnv-glass-rim: rgb(255 255 255 / 0.7); /* the bright edge */
+    --tnv-glass-highlight: rgb(255 255 255 / 0.3); /* inner top edge */
+    --tnv-glass-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+    --tnv-glass-glow: transparent; /* coloured light from the bottom (richColors) */
+
+    --tnv-success-bg: hsl(143 85% 96%);
+    --tnv-success-border: hsl(145 92% 87%);
+    --tnv-success-fg: hsl(140 100% 27%);
+    --tnv-info-bg: hsl(208 100% 97%);
+    --tnv-info-border: hsl(221 91% 93%);
+    --tnv-info-fg: hsl(210 92% 45%);
+    --tnv-warning-bg: hsl(49 100% 97%);
+    --tnv-warning-border: hsl(49 91% 84%);
+    --tnv-warning-fg: hsl(31 92% 45%);
+    --tnv-error-bg: hsl(359 100% 97%);
+    --tnv-error-border: hsl(359 100% 94%);
+    --tnv-error-fg: hsl(360 100% 45%);
+  }
+
+  [data-tostack][data-theme='dark'] {
+    --tnv-solid: #000000;
+    --tnv-fg: hsl(0 0% 98%);
+    --tnv-muted: hsl(0 0% 64%);
+    --tnv-border: hsl(0 0% 20%);
+    --tnv-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
+
+    --tnv-glass-tint: rgb(60 60 60);
+    --tnv-glass-opacity: 40%;
+    --tnv-glass-rim: rgb(255 255 255 / 0.5);
+    --tnv-glass-highlight: rgb(255 255 255 / 0.22);
+    --tnv-glass-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+
+    --tnv-success-bg: hsl(150 100% 6%);
+    --tnv-success-border: hsl(147 100% 12%);
+    --tnv-success-fg: hsl(150 86% 65%);
+    --tnv-info-bg: hsl(215 100% 6%);
+    --tnv-info-border: hsl(223 43% 17%);
+    --tnv-info-fg: hsl(216 87% 65%);
+    --tnv-warning-bg: hsl(64 100% 6%);
+    --tnv-warning-border: hsl(60 100% 9%);
+    --tnv-warning-fg: hsl(46 87% 65%);
+    --tnv-error-bg: hsl(358 76% 10%);
+    --tnv-error-border: hsl(357 89% 16%);
+    --tnv-error-fg: hsl(358 100% 81%);
+  }
+
+  /* richColors: tint the whole toast with its type's colours. */
+  [data-rich-colors='true'][data-type='success'] {
+    --tnv-solid: var(--tnv-success-bg);
+    --tnv-bg: var(--tnv-success-bg);
+    --tnv-border: var(--tnv-success-border);
+    --tnv-fg: var(--tnv-success-fg);
+    --tnv-muted: var(--tnv-success-fg);
+  }
+  [data-rich-colors='true'][data-type='info'] {
+    --tnv-solid: var(--tnv-info-bg);
+    --tnv-bg: var(--tnv-info-bg);
+    --tnv-border: var(--tnv-info-border);
+    --tnv-fg: var(--tnv-info-fg);
+    --tnv-muted: var(--tnv-info-fg);
+  }
+  [data-rich-colors='true'][data-type='warning'] {
+    --tnv-solid: var(--tnv-warning-bg);
+    --tnv-bg: var(--tnv-warning-bg);
+    --tnv-border: var(--tnv-warning-border);
+    --tnv-fg: var(--tnv-warning-fg);
+    --tnv-muted: var(--tnv-warning-fg);
+  }
+  [data-rich-colors='true'][data-type='error'] {
+    --tnv-solid: var(--tnv-error-bg);
+    --tnv-bg: var(--tnv-error-bg);
+    --tnv-border: var(--tnv-error-border);
+    --tnv-fg: var(--tnv-error-fg);
+    --tnv-muted: var(--tnv-error-fg);
+  }
+}

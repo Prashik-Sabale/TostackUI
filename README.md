@@ -1,0 +1,167 @@
+# Tostack
+
+A lightweight, modern toast notification library for React: stacked toasts that
+expand on hover, swipe to dismiss, light and dark themes, and no dependencies.
+
+## Install
+
+```bash
+npm install tostack
+```
+
+Requires `react` and `react-dom` 18 or newer.
+
+## Usage
+
+```jsx
+import { Toaster, toast } from 'tostack'
+import 'tostack/styles.css'
+
+export function App() {
+  return (
+    <>
+      <button onClick={() => toast.success('Event has been created')}>Create</button>
+      <Toaster />
+    </>
+  )
+}
+```
+
+## toast()
+
+```js
+toast('Event has been created')
+toast('Event has been created', { description: 'Monday, January 3rd at 6:00pm' })
+toast.success('Saved')
+toast.info('Heads up')
+toast.warning('Almost full')
+toast.error('Something went wrong')
+
+toast('File deleted', {
+  action: { label: 'Undo', onClick: () => restore() },   // event.preventDefault() keeps it open
+  cancel: { label: 'Cancel' },
+})
+
+const id = toast.loading('Saving…')
+toast.success('Saved', { id })                       // updates the same toast
+
+toast.promise(saveFile(), {
+  loading: 'Saving…',
+  success: (data) => `${data.name} saved`,
+  error: (error) => `Could not save: ${error.message}`,
+})
+
+toast.custom((id) => <MyToast onClose={() => toast.dismiss(id)} />)
+
+toast.dismiss(id)   // one toast
+toast.dismiss()     // all toasts
+```
+
+Every call returns the toast id. Options for each toast:
+
+| Option        | Default | Description                                       |
+| ------------- | ------- | ------------------------------------------------- |
+| `id`          | auto    | Reuse an id to update an existing toast           |
+| `description` | —       | Second line of text (string or JSX)               |
+| `duration`    | `4000`  | ms before closing; `Infinity` keeps it open       |
+| `icon`        | by type | Custom icon; `null` hides it                      |
+| `action`      | —       | `{ label, onClick }` or your own JSX              |
+| `cancel`      | —       | `{ label, onClick }` or your own JSX              |
+| `closeButton` | `false` | Show the close button                             |
+| `richColors`  | `false` | Tint the toast with its type's colours            |
+| `glass`       | `false` | Liquid glass look; see [Liquid glass](#liquid-glass) |
+| `dismissible` | `true`  | Allow closing by swipe                            |
+| `position`    | Toaster | Show this toast at another position               |
+| `className`   | —       | Extra classes on the toast                        |
+| `style`       | —       | Inline styles on the toast                        |
+| `onDismiss`   | —       | Called when closed by the user or `toast.dismiss` |
+| `onAutoClose` | —       | Called when the timer closes it                   |
+
+## &lt;Toaster /&gt;
+
+| Prop            | Default          | Description                                                     |
+| --------------- | ---------------- | --------------------------------------------------------------- |
+| `position`      | `'bottom-right'` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right` |
+| `theme`         | `'light'`        | `'light'`, `'dark'` or `'system'`                               |
+| `richColors`    | `false`          | Coloured success / info / warning / error toasts                |
+| `glass`         | `false`          | Liquid glass toasts: `true` or `{ blur, opacity, saturation }`  |
+| `expand`        | `false`          | Always show toasts expanded instead of stacked                  |
+| `closeButton`   | `false`          | Close button on every toast                                     |
+| `visibleToasts` | `3`              | How many toasts are visible at once                             |
+| `duration`      | `4000`           | Default duration in ms                                          |
+| `gap`           | `14`             | Space between expanded toasts (px)                              |
+| `offset`        | `32`             | Distance from the screen edge (number = px, or any CSS length)  |
+| `mobileOffset`  | `16`             | Distance from the edge on screens up to 600px wide              |
+| `hotkey`        | `['altKey', 'KeyT']` | Keys that focus and expand the toasts                       |
+| `icons`         | —                | Replace icons per type: `{ success: <Check /> }`                |
+| `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `classNames` |
+
+`toastOptions.classNames` accepts `toast`, `title`, `description`, `icon`,
+`actionButton`, `cancelButton` and `closeButton`.
+
+## Liquid glass
+
+An opt-in smoked-glass look: rounded cards with white text, a grey tint over a
+blurred, slightly dimmed view of the page behind, and a bright gradient rim.
+With `richColors`, success / info / warning / error toasts stay neutral and are
+lit from the bottom edge in their colour.
+
+```jsx
+<Toaster glass />                                                         // default glass
+<Toaster glass={{ blur: 28, opacity: 0.25, tint: '#1e293b', radius: 24 }} /> // tuned
+<Toaster glass richColors />                                              // coloured glow
+
+toast('Saved', { glass: true })                                           // one toast only
+toast('Plain', { glass: false })                                          // opt one toast out
+```
+
+| Option       | Default        | Description                                          |
+| ------------ | -------------- | ---------------------------------------------------- |
+| `blur`       | `20`           | Background blur in px                                |
+| `opacity`    | `0.32` / `0.4` | 0–1: how strongly the tint colours the glass (light / dark theme) |
+| `tint`       | neutral grey   | Any CSS colour for the glass                         |
+| `saturation` | `1.6`          | Colour boost of what shows through (`1` = none)      |
+| `brightness` | `0.92`         | Dims (< 1) or lifts (> 1) what shows through         |
+| `radius`     | `20`           | Corner radius in px                                  |
+
+For full control, override the CSS variables: `--tnv-glass-blur`,
+`--tnv-glass-opacity`, `--tnv-glass-tint`, `--tnv-glass-saturation`,
+`--tnv-glass-brightness`, `--tnv-glass-radius`, `--tnv-glass-rim` (edge colour),
+`--tnv-glass-highlight` (inner top edge), `--tnv-glass-shadow` and
+`--tnv-glass-glow` (light from the bottom).
+
+Glass is made for imagery, colourful or dark backgrounds. On a plain white page
+the white text has little contrast; raise `opacity` or pick a darker `tint`
+there. Browsers without `backdrop-filter` show a plain translucent toast instead.
+
+## Behaviour
+
+- Toasts stack; hover (or press Alt+T) to expand them.
+- Timers pause while you hover over or touch the toasts, and while the tab is hidden.
+- Swipe a toast toward the screen edge it sits on to dismiss it.
+- Animations are turned off for users who prefer reduced motion.
+
+## Styling
+
+Every colour is a CSS variable on the toaster, so you can restyle it without
+touching the classes:
+
+```css
+[data-tostack] {
+  --tnv-bg: #fff;
+  --tnv-fg: #111;
+  --tnv-border: #eee;
+}
+```
+
+The stylesheet uses cascade layers and `tn:`-prefixed utilities, so your own CSS
+always wins and it never clashes with your app's Tailwind.
+
+## Development
+
+```bash
+npm run dev               # playground with hot reload (playground/)
+npm run build             # build the package into dist/
+npm run build:playground  # build the playground into playground-dist/
+npm run lint
+```
