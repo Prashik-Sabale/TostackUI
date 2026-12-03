@@ -146,7 +146,7 @@ export function App() {
           }`}
         >
           <header>
-            <h1 className="text-3xl font-semibold tracking-tight">Tostack</h1>
+            <h1 className="text-3xl font-semibold tracking-tight">TostackUI</h1>
             <p className="mt-2 text-neutral-500">
               Hover the stack to expand it, swipe a toast to dismiss it, or press Alt+T.
             </p>
