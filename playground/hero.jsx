@@ -63,7 +63,7 @@ export function Hero({ style, onStyle, position, onPosition, glass }) {
         </a>
 
         <h1 className="text-5xl leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[68px]">
-          Toasts that{' '}
+          Toasts that <br className="sm:hidden" />
           <span className="bg-linear-to-r from-blue-600 via-violet-500 to-pink-500 bg-clip-text text-transparent">{word}</span>
           <span className="ml-0.5 inline-block w-[3px] animate-pulse bg-blue-600 align-[-0.08em] text-transparent motion-reduce:hidden">|</span>
         </h1>
@@ -130,7 +130,7 @@ function Aurora() {
 function Wall({ position, onPosition, glass }) {
   return (
     <div className="relative mt-12 h-[540px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_62%,transparent)] sm:mt-14">
-      <div className="absolute top-0 left-1/2 grid w-[1780px] -translate-x-1/2 grid-cols-6 items-start gap-3">
+      <div className="absolute top-0 left-1/2 grid w-[1780px] -translate-x-1/2 grid-cols-6 max-sm:translate-x-[calc(-50%+149px)] items-start gap-3">
         <div className="flex flex-col gap-3 pt-10">
           <Checkout />
           <Keyboard />
@@ -679,9 +679,9 @@ function StylePicker({ value, onChange, glass }) {
       <div
         role="radiogroup"
         aria-label="Toast style"
-        className="pointer-events-auto flex items-center gap-1 rounded-full border border-neutral-200/80 bg-white/80 p-1 pl-3.5 text-[13px] shadow-[0_10px_30px_-8px_rgb(15_23_42/0.25)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-900/80"
+        className="pointer-events-auto flex items-center gap-1 rounded-full border border-neutral-200/80 bg-white/80 p-1 text-[13px] sm:pl-3.5 shadow-[0_10px_30px_-8px_rgb(15_23_42/0.25)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-900/80"
       >
-        <span className="mr-1.5 text-neutral-500 dark:text-neutral-400">Make it yours</span>
+        <span className="mr-1.5 text-neutral-500 max-sm:hidden dark:text-neutral-400">Make it yours</span>
         {STYLES.map(([id, label]) => (
           <button
             key={id}
@@ -690,7 +690,7 @@ function StylePicker({ value, onChange, glass }) {
             aria-checked={value === id}
             onClick={() => pick(id)}
             className={cx(
-              'inline-flex h-8 cursor-pointer items-center gap-2 rounded-full px-3 font-medium transition-colors',
+              'inline-flex h-8 cursor-pointer items-center gap-2 rounded-full px-3 font-medium whitespace-nowrap transition-colors',
               value === id ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900' : 'hover:bg-neutral-100 dark:hover:bg-white/10',
             )}
           >
