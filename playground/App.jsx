@@ -130,15 +130,8 @@ ${demo.code}`
   return (
     <div className={cx(dark && 'dark', 'min-h-screen')}>
       <div className="relative min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
-        {glassOn && <DuneScene className="fixed inset-0" />}
-
-        <div className={cx('relative', glassOn && 'p-3 sm:p-6')}>
-          <div
-            className={cx(
-              'relative',
-              glassOn && 'overflow-clip rounded-[28px] bg-white/80 shadow-2xl backdrop-blur-xl dark:bg-neutral-950/80',
-            )}
-          >
+        <div className="relative">
+          <div className="relative">
             <Nav dark={dark} onToggleTheme={() => setTheme(dark ? 'light' : 'dark')} />
             <Hero />
 
@@ -239,7 +232,6 @@ ${demo.code}`
                       <Button
                         variant="primary"
                         onClick={() => {
-                          setGlassOn(true)
                           setDemo(DEMOS[2])
                           toast.success('Event has been created', {
                             description: 'Rendered on liquid glass',
