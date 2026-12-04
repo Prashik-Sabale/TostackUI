@@ -1,0 +1,120 @@
+import { toast } from 'tostack'
+
+export const wait = (ms, fail = false) =>
+  new Promise((resolve, reject) =>
+    setTimeout(() => (fail ? reject(new Error('Network error')) : resolve({ name: 'Report.pdf' })), ms),
+  )
+
+/** Every toast demo on the page: what it runs, and the code shown for it. */
+export const DEMOS = [
+  {
+    label: 'Default',
+    run: () => toast('Event has been created'),
+    code: `toast('Event has been created')`,
+  },
+  {
+    label: 'Description',
+    run: () => toast('Event has been created', { description: 'Monday, January 3rd at 6:00pm' }),
+    code: `toast('Event has been created', {
+  description: 'Monday, January 3rd at 6:00pm',
+})`,
+  },
+  {
+    label: 'Success',
+    run: () => toast.success('Event has been created'),
+    code: `toast.success('Event has been created')`,
+  },
+  {
+    label: 'Info',
+    run: () => toast.info('Be at the area 10 minutes before the event time'),
+    code: `toast.info('Be at the area 10 minutes before the event time')`,
+  },
+  {
+    label: 'Warning',
+    run: () => toast.warning('Event start time cannot be earlier than 8am'),
+    code: `toast.warning('Event start time cannot be earlier than 8am')`,
+  },
+  {
+    label: 'Error',
+    run: () => toast.error('Event has not been created'),
+    code: `toast.error('Event has not been created')`,
+  },
+  {
+    label: 'Action',
+    run: () => toast('Event has been created', { action: { label: 'Undo', onClick: () => toast.info('Undone') } }),
+    code: `toast('Event has been created', {
+  action: { label: 'Undo', onClick: () => undo() },
+})`,
+  },
+  {
+    label: 'Cancel',
+    run: () =>
+      toast('Delete this file?', {
+        description: 'This cannot be reversed.',
+        cancel: { label: 'Cancel' },
+        action: { label: 'Delete', onClick: () => toast.success('File deleted') },
+      }),
+    code: `toast('Delete this file?', {
+  description: 'This cannot be reversed.',
+  cancel: { label: 'Cancel' },
+  action: { label: 'Delete', onClick: () => deleteFile() },
+})`,
+  },
+  {
+    label: 'Promise',
+    run: () =>
+      toast.promise(wait(2000), {
+        loading: 'Uploading…',
+        success: (data) => `${data.name} has been uploaded`,
+        error: 'Upload failed',
+      }),
+    code: `toast.promise(uploadFile(), {
+  loading: 'Uploading…',
+  success: (data) => \`\${data.name} has been uploaded\`,
+  error: 'Upload failed',
+})`,
+  },
+  {
+    label: 'Promise (fails)',
+    run: () =>
+      toast.promise(wait(2000, true), {
+        loading: 'Uploading…',
+        success: 'Uploaded',
+        error: (error) => `Upload failed: ${error.message}`,
+      }),
+    code: `toast.promise(uploadFile(), {
+  loading: 'Uploading…',
+  success: 'Uploaded',
+  error: (error) => \`Upload failed: \${error.message}\`,
+})`,
+  },
+  {
+    label: 'Loading → done',
+    run: () => {
+      const id = toast.loading('Saving changes…')
+      setTimeout(() => toast.success('Changes saved', { id }), 1500)
+    },
+    code: `const id = toast.loading('Saving changes…')
+// later: update the same toast
+toast.success('Changes saved', { id })`,
+  },
+  {
+    label: 'Custom',
+    run: () =>
+      toast.custom((id) => (
+        <div className="flex w-full items-center justify-between gap-3 rounded-2xl bg-linear-to-r from-blue-600 to-violet-600 p-4 text-sm text-white shadow-lg">
+          <span>A fully custom toast with your own JSX</span>
+          <button
+            type="button"
+            className="cursor-pointer rounded-md bg-white/20 px-2 py-1 text-xs hover:bg-white/30"
+            onClick={() => toast.dismiss(id)}
+          >
+            Close
+          </button>
+        </div>
+      )),
+    code: `toast.custom((id) => (
+  <MyToast onClose={() => toast.dismiss(id)} />
+))`,
+  },
+]
