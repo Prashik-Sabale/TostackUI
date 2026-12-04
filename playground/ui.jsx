@@ -7,7 +7,7 @@ const cx = (...classes) => classes.filter(Boolean).join(' ')
 /** Primary (blue) or secondary (white, bordered) button, optionally a link. */
 export function Button({ variant = 'secondary', size = 'md', href, className, children, ...props }) {
   const classes = cx(
-    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-medium transition-all active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500',
+    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl font-medium whitespace-nowrap transition-all active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500',
     size === 'md' ? 'h-10 px-4 text-sm' : 'h-8 px-3 text-[13px]',
     variant === 'primary'
       ? 'bg-blue-600 text-white shadow-[0_1px_2px_rgb(0_0_0/0.12),inset_0_1px_0_rgb(255_255_255/0.18)] hover:bg-blue-500'
@@ -238,7 +238,7 @@ export const GitHubIcon = ({ size = 16 }) => (
   </svg>
 )
 
-/** The Tostack mark: three stacked cards. */
+/** The TostackUI mark: three stacked cards. */
 export function Logo({ size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">

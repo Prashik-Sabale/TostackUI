@@ -145,7 +145,7 @@ export function Docs() {
             <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto border-r border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-800 dark:bg-neutral-950">
               <div className="mb-6 flex items-center justify-between">
                 <span className="flex items-center gap-2 font-semibold">
-                  <Logo size={20} /> tostack
+                  <Logo size={20} /> TostackUI
                 </span>
                 <button
                   type="button"
@@ -189,7 +189,7 @@ function Header({ dark, onToggleTheme }) {
     <header className="sticky top-0 z-40 h-14 border-b border-neutral-200/70 bg-white/80 backdrop-blur-xl dark:border-neutral-800/70 dark:bg-neutral-950/80">
       <div className="mx-auto flex h-full max-w-7xl items-center gap-3 px-4 sm:px-6">
         <a href="/" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-          <Logo /> tostack
+          <Logo /> TostackUI
         </a>
         <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
           Docs
@@ -303,7 +303,7 @@ function PageFooter() {
   return (
     <footer className="mt-20 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800 dark:text-neutral-400">
       <span className="flex items-center gap-2">
-        <Logo size={16} /> tostack · MIT licensed · Built by Prashik Sabale
+        <Logo size={16} /> TostackUI · MIT licensed · Built by Prashik Sabale
       </span>
       <a
         href={`${GITHUB_URL}/issues`}
@@ -495,11 +495,14 @@ function Content() {
     <>
       <header className="mb-10">
         <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Documentation</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">tostack</h1>
+        <h1 className="mt-2 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">TostackUI</h1>
         <p className="mt-4 text-lg leading-8 text-neutral-600 dark:text-neutral-400">
           A lightweight toast library for React. Toasts stack, expand on hover and swipe away, with promise and
           progress toasts, liquid glass and sound built in. Every example on this page has a Run button, so you can see
           the toast before you copy the code.
+        </p>
+        <p className="mt-3 text-sm text-neutral-500 dark:text-neutral-400">
+          On npm it is published as <C>tostack</C>, which is the name you install and import.
         </p>
       </header>
 
@@ -995,7 +998,7 @@ toast.success('Saved', saved)`}
             user has interacted with the page.
           </Faq>
           <Faq q="Does it work with my Tailwind setup?">
-            Yes. tostack's utilities are prefixed with <C>tn:</C> and live in their own cascade layer, so they never
+            Yes. TostackUI's utilities are prefixed with <C>tn:</C> and live in their own cascade layer, so they never
             clash with your classes.
           </Faq>
         </div>

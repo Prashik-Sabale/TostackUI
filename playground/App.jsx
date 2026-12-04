@@ -322,6 +322,21 @@ function useActiveSection(ids) {
 function Nav({ dark, onToggleTheme }) {
   const floating = useScrolled()
   const active = useActiveSection(NAV_LINKS.map(([, href]) => href.slice(1)))
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // Close the menu on Escape, and if the window grows past the breakpoint.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
+    const media = window.matchMedia('(min-width: 1024px)')
+    const onWide = () => media.matches && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    media.addEventListener('change', onWide)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      media.removeEventListener('change', onWide)
+    }
+  }, [menuOpen])
 
   return (
     <header className="sticky top-0 z-40 h-16 px-3">
@@ -333,7 +348,7 @@ function Nav({ dark, onToggleTheme }) {
         )}
       >
         <a href="#top" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-          <Logo /> tostack
+          <Logo /> TostackUI
           <span
             className={cx(
               'rounded-full border border-neutral-200 px-1.5 py-px text-[11px] font-medium text-neutral-500 transition-opacity duration-300 dark:border-neutral-700',
@@ -385,8 +400,49 @@ function Nav({ dark, onToggleTheme }) {
           >
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>
+          <button
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-neutral-200/80 bg-white/70 text-neutral-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] transition-colors hover:bg-white lg:hidden dark:border-white/10 dark:bg-white/5 dark:text-neutral-300 dark:shadow-none dark:hover:bg-white/10"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </div>
       </nav>
+
+      {/* Below lg the section links live in a dropdown under the bar. */}
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className={cx(
+            'mx-auto mt-2 max-w-4xl overflow-hidden rounded-2xl border border-neutral-200 bg-white/95 p-1.5 shadow-[0_16px_40px_-12px_rgb(15_23_42/0.25)] backdrop-blur-xl lg:hidden dark:border-neutral-800 dark:bg-neutral-900/95',
+            floating && 'translate-y-3',
+          )}
+        >
+          {[...NAV_LINKS, ['Docs', DOCS_URL]].map(([label, href]) => {
+            const current = active === href.slice(1)
+            return (
+              <a
+                key={label}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={current ? 'location' : undefined}
+                className={cx(
+                  'flex h-11 items-center rounded-xl px-3.5 text-sm font-medium transition-colors',
+                  current ? 'bg-neutral-100 text-neutral-900 dark:bg-white/10 dark:text-white' : 'text-neutral-600 hover:bg-neutral-50 dark:text-neutral-300 dark:hover:bg-white/5',
+                )}
+              >
+                {label}
+              </a>
+            )
+          })}
+        </div>
+      )}
     </header>
   )
 }
@@ -960,7 +1016,7 @@ function QuickStart() {
 
 function QuickStep({ n, title, text, last, children }) {
   return (
-    <li className="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 md:grid-cols-[2rem_minmax(0,17rem)_minmax(0,1fr)] md:gap-x-8">
+    <li className="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 lg:grid-cols-[2rem_minmax(0,17rem)_minmax(0,1fr)] lg:gap-x-8">
       {/* The number, and the line down to the next one. */}
       <div className="flex flex-col items-center">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-sm font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
@@ -968,11 +1024,11 @@ function QuickStep({ n, title, text, last, children }) {
         </span>
         {!last && <span aria-hidden="true" className="w-px flex-1 bg-linear-to-b from-blue-200 to-neutral-200 dark:from-blue-500/30 dark:to-neutral-800" />}
       </div>
-      <div className="pt-1 pb-4 md:pb-0">
+      <div className="pt-1 pb-4 lg:pb-0">
         <h3 className="font-semibold">{title}</h3>
         <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{text}</p>
       </div>
-      <div className={cx('col-start-2 md:col-start-3', !last && 'pb-10')}>{children}</div>
+      <div className={cx('col-start-2 lg:col-start-3', !last && 'pb-10')}>{children}</div>
     </li>
   )
 }
@@ -1015,9 +1071,14 @@ function Footer() {
   return (
     <footer className="border-t border-neutral-100 px-5 py-10 dark:border-neutral-900">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-neutral-500 sm:flex-row dark:text-neutral-400">
-        <span className="flex items-center gap-2">
-          <Logo size={18} />
-          <span className="font-medium text-neutral-900 dark:text-white">tostack</span>· MIT licensed · Built by Prashik Sabale
+        <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
+          <span className="flex items-center gap-2">
+            <Logo size={18} />
+            <span className="font-medium text-neutral-900 dark:text-white">TostackUI</span>
+          </span>
+          <span>
+            <span className="max-sm:hidden">· </span>MIT licensed · Built by Prashik Sabale
+          </span>
         </span>
         <span className="flex items-center gap-5">
           <a href={DOCS_URL} className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white">
