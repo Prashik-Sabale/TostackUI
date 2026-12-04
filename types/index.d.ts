@@ -51,6 +51,11 @@ export interface ToastOptions {
   dismissible?: boolean
   position?: ToastPosition
   sound?: ToastSound
+  /**
+   * 0–100: shows a progress bar along the bottom of the toast. Call again with
+   * the same id to update it; an update without `progress` removes the bar.
+   */
+  progress?: number
   className?: string
   style?: CSSProperties
   /** Called when closed by the user or `toast.dismiss`. */
@@ -110,6 +115,7 @@ export interface ToastClassNames {
   actionButton?: string
   cancelButton?: string
   closeButton?: string
+  progress?: string
 }
 
 export interface ToasterProps {

@@ -3,7 +3,9 @@ import { toastStore } from './toast-store.js'
 
 function createToast(type, title, options = {}) {
   const id = options.id ?? createId()
-  toastStore.upsert({ ...options, id, type, title })
+  // progress belongs to one call: an update that leaves it out (e.g. the final
+  // success) removes the bar instead of keeping the last value.
+  toastStore.upsert({ progress: undefined, ...options, id, type, title })
   return id
 }
 

@@ -37,6 +37,7 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
   const richColors = toast.richColors ?? settings.richColors
   const glass = toast.glass ?? toastOptions.glass ?? settings.glass
   const isCustom = toast.jsx !== undefined
+  const progress = Number.isFinite(toast.progress) ? Math.min(Math.max(toast.progress, 0), 100) : null
 
   // A leaving toast keeps its last place in the stack while it animates out.
   const [frozen, setFrozen] = useState({ index, lift, zIndex })
@@ -253,6 +254,26 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
             <div className="tn:ml-auto tn:flex tn:shrink-0 tn:gap-1.5 tn:pl-2">
               {renderButton(toast.cancel, 'cancel')}
               {renderButton(toast.action, 'action')}
+            </div>
+          )}
+          {progress !== null && (
+            // Sits in the bottom padding, so it never changes the toast's height.
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress)}
+              aria-label={typeof toast.title === 'string' ? toast.title : 'Progress'}
+              data-progress=""
+              className={cn(
+                'tn:absolute tn:right-4 tn:bottom-[7px] tn:left-4 tn:h-[3px] tn:overflow-hidden tn:rounded-full tn:bg-toast-fg/10',
+                classNames.progress,
+              )}
+            >
+              <div
+                className="tn:h-full tn:rounded-full tn:bg-toast-fg tn:transition-[width] tn:duration-300 tn:ease-out"
+                style={{ width: `${progress}%` }}
+              />
             </div>
           )}
         </>

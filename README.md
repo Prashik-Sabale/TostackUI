@@ -56,6 +56,10 @@ toast.promise(saveFile(), {
   error: (error) => `Could not save: ${error.message}`,
 })
 
+const upload = toast.loading('Uploading report.pdf', { progress: 0 })
+toast.loading('Uploading report.pdf', { id: upload, progress: 64 })   // moves the bar
+toast.success('report.pdf uploaded', { id: upload })                  // no progress: bar goes away
+
 toast.custom((id) => <MyToast onClose={() => toast.dismiss(id)} />)
 
 toast.dismiss(id)   // one toast
@@ -81,6 +85,7 @@ Every call returns the toast id. Options for each toast:
 | `dismissible` | `true`  | Allow closing by swipe                            |
 | `position`    | Toaster | Show this toast at another position               |
 | `sound`       | Toaster | Sound for this toast; `false` silences it         |
+| `progress`    | —       | 0–100: progress bar along the bottom. Only lasts for the call that sets it |
 | `className`   | —       | Extra classes on the toast                        |
 | `style`       | —       | Inline styles on the toast                        |
 | `onDismiss`   | —       | Called when closed by the user or `toast.dismiss` |
@@ -107,7 +112,7 @@ Every call returns the toast id. Options for each toast:
 | `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `glass`, `sound`, `classNames` |
 
 `toastOptions.classNames` accepts `toast`, `title`, `description`, `icon`,
-`actionButton`, `cancelButton` and `closeButton`.
+`actionButton`, `cancelButton`, `closeButton` and `progress`.
 
 ## Liquid glass
 
