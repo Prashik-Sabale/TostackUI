@@ -12,7 +12,7 @@ const DEFAULT_VOLUME = 0.5
 
 let defaultSrc
 const loadDefaultSrc = () =>
-  (defaultSrc ??= import('../sound/notifi3.mp3').then((module) => module.default))
+  (defaultSrc ??= import('../sound/notifi1.wav').then((module) => module.default))
 
 /** One <audio> per source, reused so repeated toasts don't pile up elements. */
 const players = new Map()

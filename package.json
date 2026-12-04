@@ -2,6 +2,16 @@
   "name": "tostack",
   "version": "0.1.0",
   "description": "A lightweight, modern toast notification library for React.",
+  "license": "MIT",
+  "author": "Prashik Sabale",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Prashik-Sabale/TostackUI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Prashik-Sabale/TostackUI/issues"
+  },
+  "homepage": "https://github.com/Prashik-Sabale/TostackUI#readme",
   "type": "module",
   "main": "./dist/tostack.cjs",
   "module": "./dist/tostack.js",

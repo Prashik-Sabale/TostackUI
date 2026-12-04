@@ -260,19 +260,32 @@
     }
   }
 
-  /* ---- Small screens: full width ---- */
+  /* ---- Small screens: full width, clear of notches and home indicators ---- */
   @media (max-width: 600px) {
-    [data-tostack-list] {
-      left: var(--mobile-offset);
-      right: var(--mobile-offset);
+    /* [data-x-position] matches the specificity of the left/right/center rules above, so these win. */
+    [data-tostack-list][data-x-position] {
+      left: calc(var(--mobile-offset) + env(safe-area-inset-left, 0px));
+      right: calc(var(--mobile-offset) + env(safe-area-inset-right, 0px));
       width: auto;
       transform: none;
     }
     [data-tostack-list][data-y-position='bottom'] {
-      bottom: var(--mobile-offset);
+      bottom: calc(var(--mobile-offset) + env(safe-area-inset-bottom, 0px));
     }
     [data-tostack-list][data-y-position='top'] {
-      top: var(--mobile-offset);
+      top: calc(var(--mobile-offset) + env(safe-area-inset-top, 0px));
+    }
+    /* Long text pushes the action/cancel buttons onto their own line instead of squeezing it. */
+    [data-tostack-toast][data-styled='true'] {
+      flex-wrap: wrap;
+      row-gap: 10px;
+    }
+    /* Keeps the text on the icon's line (icon 16px + 6px gap); only the buttons wrap. */
+    [data-tostack-toast][data-styled='true'] > [data-content] {
+      max-width: 100%;
+    }
+    [data-tostack-toast][data-styled='true'] > [data-icon] + [data-content] {
+      max-width: calc(100% - 22px);
     }
   }
 

@@ -72,6 +72,7 @@ Every call returns the toast id. Options for each toast:
 | `glass`       | `false` | Liquid glass look; see [Liquid glass](#liquid-glass) |
 | `dismissible` | `true`  | Allow closing by swipe                            |
 | `position`    | Toaster | Show this toast at another position               |
+| `sound`       | Toaster | Sound for this toast; `false` silences it         |
 | `className`   | —       | Extra classes on the toast                        |
 | `style`       | —       | Inline styles on the toast                        |
 | `onDismiss`   | —       | Called when closed by the user or `toast.dismiss` |
@@ -94,6 +95,7 @@ Every call returns the toast id. Options for each toast:
 | `mobileOffset`  | `16`             | Distance from the edge on screens up to 600px wide              |
 | `hotkey`        | `['altKey', 'KeyT']` | Keys that focus and expand the toasts                       |
 | `icons`         | —                | Replace icons per type: `{ success: <Check /> }`                |
+| `sound`         | `false`          | Play a sound when a toast appears; see [Sound](#sound)          |
 | `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `classNames` |
 
 `toastOptions.classNames` accepts `toast`, `title`, `description`, `icon`,
@@ -133,6 +135,26 @@ For full control, override the CSS variables: `--tnv-glass-blur`,
 Glass is made for imagery, colourful or dark backgrounds. On a plain white page
 the white text has little contrast; raise `opacity` or pick a darker `tint`
 there. Browsers without `backdrop-filter` show a plain translucent toast instead.
+
+## Sound
+
+Off by default. Each toast plays its sound once, when it appears. A loading
+toast plays it when it settles (for example loading → success), not while the
+spinner shows.
+
+```jsx
+<Toaster sound />                                  // built-in tone
+<Toaster sound="/sounds/ping.mp3" />               // your own file (any URL)
+<Toaster sound={{ src: '/ping.mp3', volume: 0.4 }} />
+<Toaster sound={{ volume: 0.3 }} />                // built-in tone, quieter
+
+toast.error('Payment failed', { sound: '/alert.mp3' })  // one toast only
+toast('Quiet update', { sound: false })                 // silence one toast
+```
+
+`volume` is 0–1 (default `0.5`). The built-in tone is downloaded only when sound
+is first used. Browsers block audio until the user has clicked or typed on the
+page, so a toast that appears before that stays silent.
 
 ## Behaviour
 
