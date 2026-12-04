@@ -142,7 +142,7 @@ ${demo.code}`
               title="Try every option."
               subtitle="Pick a toast, move it around, switch themes. The code on the right always matches what you see."
             >
-              <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
                 <Card className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-800/80">
                   <Group title="Type" action={
                     <button type="button" onClick={() => toast.dismiss()} className="cursor-pointer text-xs font-medium text-neutral-500 hover:text-neutral-900 dark:hover:text-white">
@@ -192,7 +192,7 @@ ${demo.code}`
                   </Group>
 
                   <Group title="Options">
-                    <div className="grid gap-x-8 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                       <Switch label="Rich colors" hint="Tinted by type" checked={richColors} onChange={setRichColors} />
                       <Switch label="Close button" hint="On every toast" checked={closeButton} onChange={setCloseButton} />
                       <Switch label="Always expanded" hint="No stacking" checked={expand} onChange={setExpand} />
@@ -225,7 +225,7 @@ ${demo.code}`
             >
               <div className="relative overflow-hidden rounded-3xl border border-neutral-200 dark:border-neutral-800">
                 <DuneScene className="absolute inset-0" />
-                <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_320px] lg:items-center">
+                <div className="relative grid grid-cols-1 gap-8 p-5 sm:p-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center">
                   <div className="flex flex-col items-start gap-5 text-white">
                     <GlassPreview glass={{ blur, opacity, saturation, brightness, tint }} />
                     <div className="flex flex-wrap gap-3">
@@ -277,7 +277,7 @@ ${demo.code}`
 
             {/* ---------------------------------------------- quick start */}
             <Section id="start" eyebrow="Quick start" title="Up and running in a minute.">
-              <div className="grid gap-5 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
                 <Step n="1" title="Install" code={INSTALL.npm} />
                 <Step n="2" title="Add the Toaster once" code={`import { Toaster } from 'tostack'\nimport 'tostack/styles.css'\n\n<Toaster />`} />
                 <Step n="3" title="Call toast() anywhere" code={`import { toast } from 'tostack'\n\ntoast.success('Saved!')`} />
@@ -793,7 +793,7 @@ function Features({ onRun, glassStyle }) {
   ]
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {features.map((f) => (
         <button
           key={f.title}
