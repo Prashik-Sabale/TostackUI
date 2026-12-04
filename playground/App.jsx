@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Toaster, toast } from 'tostack'
 import { DEMOS } from './demos.jsx'
 import { UseCases } from './usage.jsx'
+import { Hero } from './hero.jsx'
 import {
   ArrowRightIcon,
   BellIcon,
@@ -30,12 +31,6 @@ const POSITIONS = [
   ['bottom-left', 'bottom-center', 'bottom-right'],
 ]
 
-const INSTALL = {
-  npm: 'npm install tostack',
-  pnpm: 'pnpm add tostack',
-  yarn: 'yarn add tostack',
-  bun: 'bun add tostack',
-}
 
 /* ------------------------------------------------------------------ hooks */
 
@@ -49,27 +44,6 @@ function useSystemDark() {
     },
     () => window.matchMedia(DARK_QUERY).matches,
   )
-}
-
-/** Types a word, pauses, deletes it, moves to the next one. Static with reduced motion. */
-function useTypedWord(words) {
-  const [state, setState] = useState({ index: 0, length: words[0].length, deleting: false })
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const word = words[state.index]
-    const done = !state.deleting && state.length === word.length
-    const empty = state.deleting && state.length === 0
-    const delay = done ? 1800 : empty ? 250 : state.deleting ? 45 : 85
-    const timer = setTimeout(() => {
-      setState((s) => {
-        if (done) return { ...s, deleting: true }
-        if (empty) return { index: (s.index + 1) % words.length, length: 0, deleting: false }
-        return { ...s, length: s.length + (s.deleting ? -1 : 1) }
-      })
-    }, delay)
-    return () => clearTimeout(timer)
-  }, [state, words])
-  return words[state.index].slice(0, state.length)
 }
 
 /* ------------------------------------------------------------------ code */
@@ -131,173 +105,160 @@ ${demo.code}`
   return (
     <div className={cx(dark && 'dark', 'min-h-screen')}>
       <div className="relative min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
-        <div className="relative">
-          <div className="relative">
-            <Nav dark={dark} onToggleTheme={() => setTheme(dark ? 'light' : 'dark')} />
-            <Hero />
+        <Nav dark={dark} onToggleTheme={() => setTheme(dark ? 'light' : 'dark')} />
+        <Hero
+          style={glassOn ? 'glass' : richColors ? 'rich' : 'plain'}
+          onStyle={(s) => {
+            setRichColors(s === 'rich')
+            setGlassOn(s === 'glass')
+          }}
+          position={position}
+          onPosition={setPosition}
+          glass={{ blur, opacity, saturation, brightness, tint }}
+        />
 
-            {/* ---------------------------------------------- playground */}
-            <Section
-              id="playground"
-              eyebrow="Playground"
-              title="Try every option."
-              subtitle="Pick a toast, move it around, switch themes. The code on the right always matches what you see."
-            >
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-                <Card className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-800/80">
-                  <Group title="Type" action={
-                    <button type="button" onClick={() => toast.dismiss()} className="cursor-pointer text-xs font-medium text-neutral-500 hover:text-neutral-900 dark:hover:text-white">
-                      Dismiss all
+        {/* ---------------------------------------------- playground */}
+        <Section
+          id="playground"
+          eyebrow="Playground"
+          title="Try every option."
+          subtitle="Pick a toast, move it around, switch themes. The code on the right always matches what you see."
+        >
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+            <Card className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-800/80">
+              <Group title="Type" action={
+                <button type="button" onClick={() => toast.dismiss()} className="cursor-pointer text-xs font-medium text-neutral-500 hover:text-neutral-900 dark:hover:text-white">
+                  Dismiss all
+                </button>
+              }>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 xl:grid-cols-5">
+                  {DEMOS.map((d) => (
+                    <button
+                      key={d.label}
+                      type="button"
+                      onClick={() => runDemo(d)}
+                      className={cx(
+                        'h-8 cursor-pointer truncate rounded-lg border px-2.5 text-[13px] font-medium transition-all active:scale-[0.97]',
+                        d === demo
+                          ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-500/10 dark:text-blue-300'
+                          : 'border-neutral-200 bg-white hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700 dark:hover:bg-neutral-800',
+                      )}
+                    >
+                      {d.label}
                     </button>
-                  }>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-                      {DEMOS.map((d) => (
-                        <button
-                          key={d.label}
-                          type="button"
-                          onClick={() => runDemo(d)}
-                          className={cx(
-                            'h-9 cursor-pointer truncate rounded-xl border px-3 text-[13px] font-medium transition-all active:scale-[0.97]',
-                            d === demo
-                              ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-500/10 dark:text-blue-300'
-                              : 'border-neutral-200 bg-white hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700 dark:hover:bg-neutral-800',
-                          )}
-                        >
-                          {d.label}
-                        </button>
-                      ))}
-                    </div>
-                  </Group>
-
-                  <Group title="Position" hint="Swipe direction follows the position.">
-                    <PositionPicker
-                      value={position}
-                      onChange={(p) => {
-                        setPosition(p)
-                        toast('Event has been created', { description: `Position: ${p}` })
-                      }}
-                    />
-                  </Group>
-
-                  <Group title="Theme">
-                    <Segmented
-                      label="Theme"
-                      value={theme}
-                      onChange={setTheme}
-                      options={[
-                        { value: 'light', label: 'Light', icon: <SunIcon /> },
-                        { value: 'dark', label: 'Dark', icon: <MoonIcon /> },
-                        { value: 'system', label: 'System', icon: <MonitorIcon /> },
-                      ]}
-                    />
-                  </Group>
-
-                  <Group title="Options">
-                    <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-                      <Switch label="Rich colors" hint="Tinted by type" checked={richColors} onChange={setRichColors} />
-                      <Switch label="Close button" hint="On every toast" checked={closeButton} onChange={setCloseButton} />
-                      <Switch label="Always expanded" hint="No stacking" checked={expand} onChange={setExpand} />
-                      <Switch label="Sound" hint="A tone on each toast" checked={soundOn} onChange={setSoundOn} />
-                    </div>
-                  </Group>
-                </Card>
-
-                <div className="lg:sticky lg:top-20 lg:self-start">
-                  <CodeWindow title="App.jsx" code={code}>
-                    <div className="flex items-center justify-between gap-3 border-t border-neutral-100 px-4 py-3 dark:border-neutral-800">
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                        Showing <span className="font-medium text-neutral-900 dark:text-white">{demo.label}</span>
-                      </span>
-                      <Button size="sm" variant="primary" onClick={() => demo.run()}>
-                        <BellIcon /> Render toast
-                      </Button>
-                    </div>
-                  </CodeWindow>
+                  ))}
                 </div>
+              </Group>
+
+              <div className="grid grid-cols-1 divide-y divide-neutral-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-neutral-800/80">
+                <Group title="Position" hint={<code className="font-mono">{position}</code>}>
+                  <PositionPicker
+                    value={position}
+                    onChange={(p) => {
+                      setPosition(p)
+                      toast('Event has been created', { description: `Position: ${p}` })
+                    }}
+                  />
+                </Group>
+
+                <Group title="Theme">
+                  <Segmented
+                    label="Theme"
+                    value={theme}
+                    onChange={setTheme}
+                    options={[
+                      { value: 'light', label: 'Light', icon: <SunIcon /> },
+                      { value: 'dark', label: 'Dark', icon: <MoonIcon /> },
+                      { value: 'system', label: 'System', icon: <MonitorIcon /> },
+                    ]}
+                  />
+                </Group>
               </div>
-            </Section>
 
-            {/* ---------------------------------------------- glass */}
-            <Section
-              id="glass"
-              eyebrow="Liquid glass"
-              title="Glass that reads the room."
-              subtitle="Blur, tint and saturation of whatever sits behind the toast. One prop to turn it on, a few numbers to tune it."
-            >
-              <div className="relative overflow-hidden rounded-3xl border border-neutral-200 dark:border-neutral-800">
-                <DuneScene className="absolute inset-0" />
-                <div className="relative grid grid-cols-1 gap-8 p-5 sm:p-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center">
-                  <div className="flex flex-col items-start gap-5 text-white">
-                    <GlassPreview glass={{ blur, opacity, saturation, brightness, tint }} />
-                    <div className="flex flex-wrap gap-3">
-                      <Button
-                        variant="primary"
-                        onClick={() => {
-                          setDemo(DEMOS[2])
-                          toast.success('Event has been created', {
-                            description: 'Rendered on liquid glass',
-                            glass: { blur, opacity, saturation, brightness, tint },
-                          })
-                        }}
-                      >
-                        <SparkIcon /> Show a glass toast
-                      </Button>
-                      <label className="inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-xl bg-white/15 px-4 text-sm font-medium backdrop-blur-md">
-                        <input type="checkbox" className="size-4 accent-white" checked={glassOn} onChange={(e) => setGlassOn(e.target.checked)} />
-                        Glass for every toast
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-4 rounded-2xl border border-white/25 bg-white/10 p-5 backdrop-blur-xl">
-                    <Slider label="Blur" value={blur} min={0} max={40} step={1} unit="px" onChange={setBlur} />
-                    <Slider label="Opacity" value={opacity} min={0} max={1} step={0.05} onChange={setOpacity} />
-                    <Slider label="Saturation" value={saturation} min={1} max={3} step={0.1} onChange={setSaturation} />
-                    <Slider label="Brightness" value={brightness} min={0.5} max={1.5} step={0.02} onChange={setBrightness} />
-                    <label className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-white/90">Tint</span>
-                      <span className="flex items-center gap-2 text-white/60">
-                        {tint}
-                        <input type="color" value={tint} onChange={(e) => setTint(e.target.value)} className="size-7 cursor-pointer rounded-md border-0 bg-transparent" />
-                      </span>
-                    </label>
-                  </div>
+              <Group title="Options">
+                <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                  <Switch label="Rich colors" hint="Tinted by type" checked={richColors} onChange={setRichColors} />
+                  <Switch label="Close button" hint="On every toast" checked={closeButton} onChange={setCloseButton} />
+                  <Switch label="Always expanded" hint="No stacking" checked={expand} onChange={setExpand} />
+                  <Switch label="Sound" hint="A tone on each toast" checked={soundOn} onChange={setSoundOn} />
                 </div>
-              </div>
-            </Section>
+              </Group>
+            </Card>
 
-            {/* ---------------------------------------------- features */}
-            <Section
-              id="features"
-              eyebrow="Features"
-              title="Small library, everything included."
-              subtitle="Click any card to see it in action."
-            >
-              <Features onRun={runDemo} glassStyle={{ blur, opacity, saturation, brightness, tint }} />
-            </Section>
-
-            {/* ---------------------------------------------- real-world usage */}
-            <Section
-              id="usage"
-              eyebrow="Real-world usage"
-              title="Made for real moments."
-              subtitle="Nine everyday situations, each with the toast that fits. Try them, then copy the code."
-            >
-              <UseCases />
-            </Section>
-
-            {/* ---------------------------------------------- quick start */}
-            <Section id="start" eyebrow="Quick start" title="Up and running in a minute.">
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-                <Step n="1" title="Install" code={INSTALL.npm} />
-                <Step n="2" title="Add the Toaster once" code={`import { Toaster } from 'tostack'\nimport 'tostack/styles.css'\n\n<Toaster />`} />
-                <Step n="3" title="Call toast() anywhere" code={`import { toast } from 'tostack'\n\ntoast.success('Saved!')`} />
-              </div>
-            </Section>
-
-            <Footer />
+            <div className="flex flex-col">
+              <CodeWindow title="App.jsx" code={code} fill>
+                <div className="flex items-center justify-between gap-3 border-t border-neutral-100 px-4 py-3 dark:border-neutral-800">
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Showing <span className="font-medium text-neutral-900 dark:text-white">{demo.label}</span>
+                  </span>
+                  <Button size="sm" variant="primary" onClick={() => demo.run()}>
+                    <BellIcon /> Render toast
+                  </Button>
+                </div>
+              </CodeWindow>
+            </div>
           </div>
-        </div>
+        </Section>
+
+        {/* ---------------------------------------------- glass */}
+        <Section
+          id="glass"
+          eyebrow="Liquid glass"
+          title="Glass that reads the room."
+          subtitle="Blur, tint and saturation of whatever sits behind the toast. One prop to turn it on, a few numbers to tune it."
+        >
+          <GlassLab
+            values={{ blur, opacity, saturation, brightness, tint }}
+            onChange={(next) => {
+              setBlur(next.blur)
+              setOpacity(next.opacity)
+              setSaturation(next.saturation)
+              setBrightness(next.brightness)
+              setTint(next.tint)
+            }}
+            glassOn={glassOn}
+            onGlassOn={setGlassOn}
+            onShow={() => {
+              setDemo(DEMOS[2])
+              toast.success('Event has been created', {
+                description: 'Rendered on liquid glass',
+                glass: { blur, opacity, saturation, brightness, tint },
+              })
+            }}
+          />
+        </Section>
+
+        {/* ---------------------------------------------- features */}
+        <Section
+          id="features"
+          eyebrow="Features"
+          title="Small library, everything included."
+          subtitle="Click any card to see it in action."
+        >
+          <Features onRun={runDemo} glassStyle={{ blur, opacity, saturation, brightness, tint }} />
+        </Section>
+
+        {/* ---------------------------------------------- quick start */}
+        <Section
+          id="start"
+          eyebrow="Quick start"
+          title="Up and running in a minute."
+          subtitle="Three steps, no providers or context to wire up. Works the same in Vite, Next.js and anything else that runs React."
+        >
+          <QuickStart />
+        </Section>
+
+        {/* ---------------------------------------------- real-world usage */}
+        <Section
+          id="usage"
+          eyebrow="Real-world usage"
+          title="Made for real moments."
+          subtitle="Nine everyday situations, each with the toast that fits. Try them, then copy the code."
+        >
+          <UseCases />
+        </Section>
+
+        <Footer />
       </div>
 
       <Toaster
@@ -319,8 +280,8 @@ const NAV_LINKS = [
   ['Playground', '#playground'],
   ['Glass', '#glass'],
   ['Features', '#features'],
-  ['Use cases', '#usage'],
   ['Quick start', '#start'],
+  ['Use cases', '#usage'],
 ]
 
 /** True once the page has scrolled past `threshold` px. */
@@ -430,126 +391,12 @@ function Nav({ dark, onToggleTheme }) {
   )
 }
 
-const HERO_WORDS = ['stack.', 'swipe.', 'glow.', 'sing.']
-
-function Hero() {
-  const word = useTypedWord(HERO_WORDS)
-  const [manager, setManager] = useState('npm')
-
-  return (
-    <section id="top" className="relative overflow-hidden px-5 pt-20 pb-16 sm:pt-28">
-      <Aurora />
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-        <a
-          href="#glass"
-          className="mb-7 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/80 py-1 pr-3 pl-1 text-xs font-medium text-neutral-600 shadow-sm backdrop-blur transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-300"
-        >
-          <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[11px] text-white">New</span>
-          Liquid glass toasts
-          <ArrowRightIcon />
-        </a>
-
-        <h1 className="text-5xl leading-[1.05] font-semibold tracking-[-0.035em] sm:text-7xl">
-          Toasts that
-          <br />
-          <span className="bg-linear-to-r from-blue-600 via-violet-500 to-pink-500 bg-clip-text text-transparent">{word}</span>
-          <span className="ml-0.5 inline-block w-[3px] animate-pulse self-stretch bg-blue-600 align-[-0.08em] text-transparent motion-reduce:hidden">
-            |
-          </span>
-        </h1>
-
-        <p className="mt-6 max-w-xl text-lg text-neutral-500 dark:text-neutral-400">
-          A lightweight toast library for React. Stacked, swipeable and accessible, with liquid glass and sound built in.
-        </p>
-
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button
-            variant="primary"
-            onClick={() => toast.success('Welcome to tostack', { description: 'Hover the stack to expand it.' })}
-          >
-            <BellIcon /> Render a toast
-          </Button>
-          <Button href={GITHUB_URL} target="_blank" rel="noreferrer">
-            <GitHubIcon /> Star on GitHub
-          </Button>
-        </div>
-
-        <div className="mt-10 w-full max-w-md overflow-hidden rounded-2xl border border-neutral-200 bg-white/90 text-left shadow-[0_8px_30px_rgb(0_0_0/0.06)] backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/90">
-          <div className="flex gap-1 border-b border-neutral-100 px-2 pt-2 dark:border-neutral-800">
-            {Object.keys(INSTALL).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setManager(m)}
-                className={cx(
-                  '-mb-px cursor-pointer border-b-2 px-3 pb-2 text-xs font-medium transition-colors',
-                  m === manager
-                    ? 'border-blue-600 text-neutral-900 dark:text-white'
-                    : 'border-transparent text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200',
-                )}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center justify-between gap-3 py-2 pr-2 pl-4 font-mono text-sm">
-            <span>
-              <span className="text-neutral-400 select-none">$ </span>
-              <span className="text-pink-600 dark:text-pink-400">{INSTALL[manager].split(' ')[0]}</span>{' '}
-              {INSTALL[manager].split(' ')[1]}{' '}
-              <span className="text-blue-600 dark:text-sky-400">tostack</span>
-            </span>
-            <CopyButton text={INSTALL[manager]} />
-          </div>
-        </div>
-
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-neutral-500 dark:text-neutral-400">
-          {['React 18+', 'TypeScript', 'Next.js ready', 'Zero dependencies', '< 10 kB gzipped'].map((badge) => (
-            <li key={badge} className="flex items-center gap-1.5">
-              <span className="size-1.5 rounded-full bg-blue-500" />
-              {badge}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-/** Soft colourful light streaks falling from the top of the hero. */
-function Aurora() {
-  const streaks = [
-    ['left-[18%]', 'from-sky-300', 'rotate-[14deg]', 'h-80'],
-    ['left-[30%]', 'from-violet-300', 'rotate-[8deg]', 'h-96'],
-    ['left-[44%]', 'from-pink-300', 'rotate-[4deg]', 'h-72'],
-    ['left-[56%]', 'from-blue-300', 'rotate-[-6deg]', 'h-96'],
-    ['left-[68%]', 'from-amber-200', 'rotate-[-10deg]', 'h-80'],
-    ['left-[80%]', 'from-fuchsia-300', 'rotate-[-16deg]', 'h-72'],
-  ]
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]">
-      {streaks.map(([left, from, rotate, height]) => (
-        <div
-          key={left}
-          className={cx(
-            'absolute -top-24 w-20 rounded-full bg-linear-to-b to-transparent opacity-70 blur-2xl dark:opacity-40',
-            left,
-            from,
-            rotate,
-            height,
-          )}
-        />
-      ))}
-    </div>
-  )
-}
-
 function Section({ id, eyebrow, title, subtitle, children }) {
   return (
     <section id={id} className="scroll-mt-20 px-5 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">{eyebrow}</p>
+          <p className="mb-3 text-sm font-medium text-blue-600 dark:text-blue-400">{eyebrow}</p>
           <h2 className="text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">{title}</h2>
           {subtitle && <p className="mt-4 text-neutral-500 dark:text-neutral-400">{subtitle}</p>}
         </div>
@@ -574,7 +421,7 @@ function Card({ className, children }) {
 
 function Group({ title, hint, action, children }) {
   return (
-    <div className="flex flex-col gap-3 p-5 sm:p-6">
+    <div className="flex flex-col gap-2.5 p-4 sm:px-5">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-semibold">{title}</h3>
         {action ?? (hint && <span className="text-xs text-neutral-400">{hint}</span>)}
@@ -584,9 +431,10 @@ function Group({ title, hint, action, children }) {
   )
 }
 
-function CodeWindow({ title, code, children }) {
+/** fill: stretch to the height of its column, the code area taking the spare room. */
+function CodeWindow({ title, code, fill, children }) {
   return (
-    <Card className="overflow-hidden">
+    <Card className={cx('overflow-hidden', fill && 'flex flex-1 flex-col')}>
       <div className="flex items-center gap-2 border-b border-neutral-100 py-1.5 pr-1.5 pl-4 dark:border-neutral-800">
         <span className="flex gap-1.5">
           <span className="size-2.5 rounded-full bg-neutral-200 dark:bg-neutral-700" />
@@ -596,7 +444,7 @@ function CodeWindow({ title, code, children }) {
         <span className="ml-2 font-mono text-xs text-neutral-500">{title}</span>
         <CopyButton text={code} className="ml-auto" />
       </div>
-      <Code code={code} className="max-h-[460px] bg-neutral-50/60 p-4 dark:bg-neutral-950/40" />
+      <Code code={code} className={cx('max-h-[460px] bg-neutral-50/60 p-4 dark:bg-neutral-950/40', fill && 'flex-1 lg:max-h-none')} />
       {children}
     </Card>
   )
@@ -605,62 +453,232 @@ function CodeWindow({ title, code, children }) {
 /** A miniature screen: click a spot to move the toasts there. */
 function PositionPicker({ value, onChange }) {
   return (
-    <div className="flex flex-wrap items-center gap-5">
-      <div className="relative aspect-[16/10] w-56 rounded-2xl border border-neutral-200 bg-neutral-50 p-2.5 dark:border-neutral-800 dark:bg-neutral-950">
-        <div className="flex h-full flex-col justify-between">
-          {POSITIONS.map((row) => (
-            <div key={row[0]} className="flex justify-between">
-              {row.map((p) => (
+    <div className="aspect-[2/1] w-full max-w-56 rounded-xl border border-neutral-200 bg-neutral-50 p-2 dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex h-full flex-col justify-between">
+        {POSITIONS.map((row) => (
+          <div key={row[0]} className="flex justify-between gap-2">
+            {row.map((p) => (
+              <button
+                key={p}
+                type="button"
+                aria-label={p}
+                aria-pressed={p === value}
+                onClick={() => onChange(p)}
+                className={cx(
+                  'h-3.5 w-full max-w-14 cursor-pointer rounded-md border transition-all',
+                  p === value
+                    ? 'border-blue-600 bg-blue-600 shadow-[0_2px_8px_rgb(37_99_235/0.35)]'
+                    : 'border-neutral-200 bg-white hover:border-blue-300 dark:border-neutral-700 dark:bg-neutral-800',
+                )}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------ glass lab */
+
+const GLASS_PRESETS = [
+  { name: 'Smoke', values: { blur: 20, opacity: 0.35, saturation: 1.6, brightness: 0.92, tint: '#6e6e6e' } },
+  { name: 'Frost', values: { blur: 28, opacity: 0.22, saturation: 1.8, brightness: 1.04, tint: '#94a3b8' } },
+  { name: 'Midnight', values: { blur: 24, opacity: 0.55, saturation: 1.4, brightness: 0.85, tint: '#0f172a' } },
+  { name: 'Clear', values: { blur: 8, opacity: 0.12, saturation: 1.2, brightness: 1, tint: '#6e6e6e' } },
+]
+
+const GLASS_TINTS = ['#6e6e6e', '#a3a3a3', '#404040', '#0a0a0a', '#94a3b8', '#0f172a']
+
+const GLASS_SCENES = [
+  ['soft', 'Soft'],
+  ['dunes', 'Dunes'],
+  ['page', 'Page'],
+]
+
+const sameGlass = (a, b) => Object.keys(b).every((key) => a[key] === b[key])
+
+/**
+ * Glass section: a stage with a backdrop you can swap (so the glass has something
+ * to read), the live preview and its code on the left; presets and fine-tuning on the right.
+ */
+function GlassLab({ values, onChange, glassOn, onGlassOn, onShow }) {
+  const [scene, setScene] = useState('soft')
+  const set = (key) => (value) => onChange({ ...values, [key]: value })
+  const code = `<Toaster glass=${formatGlass(values)} />`
+
+  return (
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+      <Card className="flex flex-col overflow-hidden">
+        <div className="relative isolate h-80 overflow-hidden sm:h-[380px] lg:h-auto lg:min-h-[380px] lg:flex-1">
+          <GlassScene scene={scene} />
+
+          <div
+            role="radiogroup"
+            aria-label="Backdrop"
+            className="absolute top-3 left-3 z-10 flex rounded-full bg-black/35 p-1 text-xs font-medium text-white/75 ring-1 ring-white/15 backdrop-blur-md"
+          >
+            {GLASS_SCENES.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={scene === id}
+                onClick={() => setScene(id)}
+                className={cx(
+                  'h-7 cursor-pointer rounded-full px-3 transition-colors',
+                  scene === id ? 'bg-white text-neutral-900' : 'hover:text-white',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="absolute inset-0 flex items-center justify-center p-5 pt-14">
+            <GlassPreview glass={values} />
+          </div>
+        </div>
+
+        <div className="flex items-start gap-2 border-t border-neutral-100 py-2 pr-2 pl-4 dark:border-neutral-800">
+          <Code code={code} className="min-w-0 flex-1 py-1.5 text-[12px] leading-5 break-words whitespace-pre-wrap" />
+          <CopyButton text={code} />
+        </div>
+      </Card>
+
+      <Card className="flex flex-col divide-y divide-neutral-100 dark:divide-neutral-800/80">
+        <Group title="Presets">
+          <div className="grid grid-cols-4 gap-1.5">
+            {GLASS_PRESETS.map((preset) => {
+              const active = sameGlass(values, preset.values)
+              return (
                 <button
-                  key={p}
+                  key={preset.name}
                   type="button"
-                  aria-label={p}
-                  aria-pressed={p === value}
-                  onClick={() => onChange(p)}
+                  aria-pressed={active}
+                  onClick={() => onChange(preset.values)}
                   className={cx(
-                    'h-4 w-14 cursor-pointer rounded-md border transition-all',
-                    p === value
-                      ? 'border-blue-600 bg-blue-600 shadow-[0_2px_8px_rgb(37_99_235/0.35)]'
-                      : 'border-neutral-200 bg-white hover:border-blue-300 dark:border-neutral-700 dark:bg-neutral-800',
+                    'flex h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border text-xs font-medium transition-all active:scale-[0.97]',
+                    active
+                      ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-500/10 dark:text-blue-300'
+                      : 'border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-800',
                   )}
-                />
-              ))}
-            </div>
+                >
+                  <span
+                    className="size-4 rounded-full ring-1 ring-black/10 dark:ring-white/15"
+                    style={{ background: `color-mix(in srgb, ${preset.values.tint} ${50 + preset.values.opacity * 50}%, white)` }}
+                  />
+                  {preset.name}
+                </button>
+              )
+            })}
+          </div>
+        </Group>
+
+        <Group title="Tune">
+          <div className="flex flex-col gap-3">
+            <Slider label="Blur" value={values.blur} min={0} max={40} step={1} unit="px" onChange={set('blur')} />
+            <Slider label="Opacity" value={values.opacity} min={0} max={1} step={0.05} onChange={set('opacity')} />
+            <Slider label="Saturation" value={values.saturation} min={1} max={3} step={0.1} onChange={set('saturation')} />
+            <Slider label="Brightness" value={values.brightness} min={0.5} max={1.5} step={0.02} onChange={set('brightness')} />
+          </div>
+        </Group>
+
+        <Group title="Tint" hint={<code className="font-mono">{values.tint}</code>}>
+          <div className="flex flex-wrap items-center gap-2">
+            {GLASS_TINTS.map((color) => (
+              <button
+                key={color}
+                type="button"
+                aria-label={`Tint ${color}`}
+                aria-pressed={values.tint === color}
+                onClick={() => set('tint')(color)}
+                className={cx(
+                  'size-7 cursor-pointer rounded-full ring-offset-2 transition-transform hover:scale-110 dark:ring-offset-neutral-900',
+                  values.tint === color ? 'ring-2 ring-blue-600' : 'ring-1 ring-black/10 dark:ring-white/15',
+                )}
+                style={{ background: color }}
+              />
+            ))}
+            <label
+              className="relative flex size-7 cursor-pointer items-center justify-center rounded-full border border-dashed border-neutral-300 text-neutral-500 transition-colors hover:border-neutral-400 hover:text-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:hover:text-white"
+              title="Custom colour"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              <span className="sr-only">Custom tint</span>
+              <input type="color" value={values.tint} onChange={(e) => set('tint')(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0" />
+            </label>
+          </div>
+        </Group>
+
+        <div className="mt-auto flex flex-col gap-3 p-4 sm:px-5">
+          <Switch label="Glass for every toast" hint="Use these settings in the playground" checked={glassOn} onChange={onGlassOn} />
+          <Button variant="primary" onClick={onShow} className="w-full">
+            <SparkIcon /> Show a glass toast
+          </Button>
+        </div>
+      </Card>
+    </div>
+  )
+}
+
+/** The backdrop behind the preview: something colourful, busy or calm for the glass to read. */
+function GlassScene({ scene }) {
+  if (scene === 'dunes') return <DuneScene className="absolute inset-0" />
+  if (scene === 'page') {
+    // A plain document behind the toast: the blur shows on the text.
+    return (
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-neutral-100 px-8 pt-16 dark:bg-neutral-900">
+        <p className="text-4xl leading-tight font-semibold tracking-tight text-neutral-900 sm:text-5xl dark:text-white">
+          Glass that reads the room.
+        </p>
+        <div className="mt-6 flex max-w-md flex-col gap-2.5">
+          {[100, 92, 96, 70, 88, 60, 0, 94, 100, 84, 97, 76, 90, 55].map((width, i) => (
+            <span key={i} className={cx('h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700', width === 0 && 'invisible')} style={{ width: `${width}%` }} />
           ))}
         </div>
       </div>
-      <code className="rounded-lg bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
-        {value}
-      </code>
-    </div>
-  )
-}
-
-/** A static glass card that follows the sliders. */
-function GlassPreview({ glass }) {
+    )
+  }
   return (
-    <div
-      className="flex w-full max-w-sm items-center gap-3 rounded-[20px] p-4 text-[13px] text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.3),0_12px_32px_rgb(0_0_0/0.18)] ring-1 ring-white/40"
-      style={{
-        background: `color-mix(in srgb, ${glass.tint} ${glass.opacity * 100}%, transparent)`,
-        backdropFilter: `blur(${glass.blur}px) saturate(${glass.saturation * 100}%) brightness(${glass.brightness * 100}%)`,
-        WebkitBackdropFilter: `blur(${glass.blur}px) saturate(${glass.saturation * 100}%) brightness(${glass.brightness * 100}%)`,
-      }}
-    >
-      <span className="flex size-5 items-center justify-center rounded-full bg-white text-neutral-900">
-        <svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-      <span className="flex flex-col">
-        <span className="font-medium">Event has been created</span>
-        <span className="text-white/65">Monday, January 3rd at 6:00pm</span>
-      </span>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-linear-to-br from-neutral-300 via-neutral-400 to-neutral-600 dark:from-neutral-700 dark:via-neutral-800 dark:to-neutral-950">
+      <div className="glass-drift absolute -top-16 -left-10 size-72 rounded-full bg-white/50 blur-3xl dark:bg-white/15" />
+      <div className="glass-drift absolute -right-10 -bottom-20 size-80 rounded-full bg-neutral-900/40 blur-3xl [animation-delay:-7s]" />
+      <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.18)_1px,transparent_1px)] bg-size-[22px_22px]" />
     </div>
   )
 }
 
-/** A grey dune landscape: light sky above, dark sand below. */
+/** A small stack of glass toasts, styled live from the sliders. */
+function GlassPreview({ glass }) {
+  const filter = `blur(${glass.blur}px) saturate(${glass.saturation * 100}%) brightness(${glass.brightness * 100}%)`
+  const surface = {
+    background: `color-mix(in srgb, ${glass.tint} ${glass.opacity * 100}%, transparent)`,
+    backdropFilter: filter,
+    WebkitBackdropFilter: filter,
+  }
+  const card =
+    'rounded-[20px] text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.45),inset_0_-1px_1px_rgb(255_255_255/0.12),0_16px_40px_rgb(0_0_0/0.25)] ring-1 ring-white/35'
+
+  return (
+    <div className="relative w-full max-w-sm">
+      <div aria-hidden="true" className={cx(card, 'absolute inset-x-4 -top-3 h-12 opacity-70')} style={surface} />
+      <div className={cx(card, 'relative flex items-center gap-3 p-4 text-[13px]')} style={surface}>
+        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-neutral-900">
+          <svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <span className="flex min-w-0 flex-col [text-shadow:0_1px_2px_rgb(0_0_0/0.2)]">
+          <span className="font-medium">Event has been created</span>
+          <span className="text-white/70">Monday, January 3rd at 6:00pm</span>
+        </span>
+        <span className="ml-auto shrink-0 rounded-md bg-white px-2 py-1 text-xs font-medium text-neutral-900">Undo</span>
+      </div>
+    </div>
+  )
+}
+
 function DuneScene({ className }) {
   return (
     <div aria-hidden="true" className={cx('pointer-events-none overflow-hidden bg-linear-to-b from-neutral-500 via-neutral-400 to-neutral-300', className)}>
@@ -833,15 +851,162 @@ function Features({ onRun, glassStyle }) {
 
 /* ------------------------------------------------------------------ quick start */
 
-function Step({ n, title, code }) {
+const INSTALL = {
+  npm: 'npm install tostack',
+  pnpm: 'pnpm add tostack',
+  yarn: 'yarn add tostack',
+  bun: 'bun add tostack',
+}
+
+const SETUP = {
+  Vite: {
+    file: 'src/main.jsx',
+    code: `import { createRoot } from 'react-dom/client'
+import { Toaster } from 'tostack'
+import 'tostack/styles.css'
+import App from './App'
+
+createRoot(document.getElementById('root')).render(
+  <>
+    <App />
+    <Toaster />
+  </>,
+)`,
+  },
+  'Next.js': {
+    file: 'app/layout.tsx',
+    code: `import { Toaster } from 'tostack'
+import 'tostack/styles.css'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Card className="flex flex-col overflow-hidden">
-      <div className="flex items-center gap-3 py-3 pr-2 pl-5">
-        <span className="flex size-6 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">{n}</span>
-        <h3 className="text-sm font-semibold">{title}</h3>
-        <CopyButton text={code} className="ml-auto" />
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  )
+}`,
+  },
+}
+
+const USE_CODE = `import { toast } from 'tostack'
+
+export function SaveButton() {
+  return (
+    <button onClick={() => toast.success('Saved!')}>
+      Save
+    </button>
+  )
+}`
+
+/** Three numbered steps down a timeline: text on the left, the code to paste on the right. */
+function QuickStart() {
+  const [manager, setManager] = useState('npm')
+  const [framework, setFramework] = useState('Vite')
+  const setup = SETUP[framework]
+
+  return (
+    <div className="mx-auto max-w-5xl">
+      <ol className="flex flex-col">
+        <QuickStep n={1} title="Install the package" text="One package. React is its only peer dependency.">
+          <CodePanel tabs={Object.keys(INSTALL)} tab={manager} onTab={setManager} label="Package manager" copy={INSTALL[manager]}>
+            <Code code={`$ ${INSTALL[manager]}`} className="px-4 py-3.5" />
+          </CodePanel>
+        </QuickStep>
+
+        <QuickStep
+          n={2}
+          title="Add the Toaster once"
+          text={
+            <>
+              Put it near the root, next to your app. With the Next.js App Router it goes straight into <code className="font-mono text-[13px]">layout</code>.
+            </>
+          }
+        >
+          <CodePanel tabs={Object.keys(SETUP)} tab={framework} onTab={setFramework} label="Framework" file={setup.file} copy={setup.code}>
+            <Code code={setup.code} className="px-4 py-3.5" />
+          </CodePanel>
+        </QuickStep>
+
+        <QuickStep n={3} title="Call toast() anywhere" text="From a component, an event handler or a plain function. No hooks needed." last>
+          <CodePanel file="SaveButton.jsx" copy={USE_CODE}>
+            <Code code={USE_CODE} className="px-4 py-3.5" />
+            <div className="flex items-center justify-between gap-3 border-t border-neutral-100 px-4 py-2.5 dark:border-neutral-800">
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">This toast is live on this page.</span>
+              <Button size="sm" variant="primary" onClick={() => toast.success('Saved!')}>
+                <BellIcon /> Run it
+              </Button>
+            </div>
+          </CodePanel>
+        </QuickStep>
+      </ol>
+
+      <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-dashed border-neutral-200 px-5 py-4 text-sm sm:flex-row dark:border-neutral-800">
+        <p className="text-neutral-600 dark:text-neutral-300">That is the whole setup. Positions, themes, glass and sound are all props.</p>
+        <div className="flex shrink-0 gap-2">
+          <Button size="sm" href="#playground">
+            Open the playground
+          </Button>
+          <Button size="sm" href={DOCS_URL}>
+            <BookIcon /> Read the docs
+          </Button>
+        </div>
       </div>
-      <Code code={code} className="flex-1 border-t border-neutral-100 bg-neutral-50/60 px-5 py-4 dark:border-neutral-800 dark:bg-neutral-950/40" />
+    </div>
+  )
+}
+
+function QuickStep({ n, title, text, last, children }) {
+  return (
+    <li className="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 md:grid-cols-[2rem_minmax(0,17rem)_minmax(0,1fr)] md:gap-x-8">
+      {/* The number, and the line down to the next one. */}
+      <div className="flex flex-col items-center">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-sm font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+          {n}
+        </span>
+        {!last && <span aria-hidden="true" className="w-px flex-1 bg-linear-to-b from-blue-200 to-neutral-200 dark:from-blue-500/30 dark:to-neutral-800" />}
+      </div>
+      <div className="pt-1 pb-4 md:pb-0">
+        <h3 className="font-semibold">{title}</h3>
+        <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{text}</p>
+      </div>
+      <div className={cx('col-start-2 md:col-start-3', !last && 'pb-10')}>{children}</div>
+    </li>
+  )
+}
+
+/** A code card with optional tabs (package manager, framework) and a file name. */
+function CodePanel({ tabs, tab, onTab, label, file, copy, children }) {
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center gap-1 border-b border-neutral-100 py-1.5 pr-1.5 pl-2 dark:border-neutral-800">
+        {tabs ? (
+          <div role="radiogroup" aria-label={label} className="flex gap-0.5">
+            {tabs.map((t) => (
+              <button
+                key={t}
+                type="button"
+                role="radio"
+                aria-checked={t === tab}
+                onClick={() => onTab(t)}
+                className={cx(
+                  'h-7 cursor-pointer rounded-lg px-2.5 text-xs font-medium transition-colors',
+                  t === tab
+                    ? 'bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-white'
+                    : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white',
+                )}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {file && <span className={cx('font-mono text-xs text-neutral-500', tabs ? 'ml-auto pr-1' : 'pl-2')}>{file}</span>}
+        <CopyButton text={copy} className={cx(!(tabs && file) && 'ml-auto')} />
+      </div>
+      <div className="bg-neutral-50/60 dark:bg-neutral-950/40">{children}</div>
     </Card>
   )
 }

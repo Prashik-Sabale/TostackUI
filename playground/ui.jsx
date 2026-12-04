@@ -60,7 +60,7 @@ export function Segmented({ options, value, onChange, label }) {
 /** An on/off switch with a label. */
 export function Switch({ label, hint, checked, onChange }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-4 py-2">
+    <label className="flex cursor-pointer items-center justify-between gap-4 py-1.5">
       <span className="flex flex-col">
         <span className="text-sm font-medium">{label}</span>
         {hint && <span className="text-xs text-neutral-500 dark:text-neutral-400">{hint}</span>}
@@ -75,11 +75,12 @@ export function Switch({ label, hint, checked, onChange }) {
 }
 
 export function Slider({ label, value, min, max, step, unit = '', onChange }) {
+  const fill = ((value - min) / (max - min)) * 100
   return (
-    <label className="flex flex-col gap-1.5">
+    <label className="flex flex-col gap-2">
       <span className="flex justify-between text-xs">
-        <span className="font-medium text-white/90">{label}</span>
-        <span className="tabular-nums text-white/60">
+        <span className="font-medium">{label}</span>
+        <span className="font-mono text-neutral-500 tabular-nums dark:text-neutral-400">
           {value}
           {unit}
         </span>
@@ -91,7 +92,8 @@ export function Slider({ label, value, min, max, step, unit = '', onChange }) {
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 w-full cursor-pointer accent-white"
+        className="range"
+        style={{ '--fill': `${fill}%` }}
       />
     </label>
   )
