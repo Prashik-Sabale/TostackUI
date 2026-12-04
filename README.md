@@ -30,7 +30,8 @@ export function App() {
 Mount `<Toaster />` once, near the root of your app. Every `<Toaster />` shows
 every toast, so two of them would show each toast twice. `toast()` works from any
 file, even outside React components. With the Next.js App Router, `<Toaster />`
-can go straight into your root `layout`.
+can go straight into your root `layout`. Toasts only exist in the browser:
+`toast()` calls made while rendering on the server are ignored.
 
 ## toast()
 

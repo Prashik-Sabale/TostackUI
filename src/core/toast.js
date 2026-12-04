@@ -1,8 +1,13 @@
 import { createId } from '../utils/create-id.js'
 import { toastStore } from './toast-store.js'
 
+// On the server there is no screen, and the store is shared by every request: a toast
+// stored there could show up in another visitor's page. So toasts only exist in the browser.
+const isServer = typeof window === 'undefined'
+
 function createToast(type, title, options = {}) {
   const id = options.id ?? createId()
+  if (isServer) return id
   // progress belongs to one call: an update that leaves it out (e.g. the final
   // success) removes the bar instead of keeping the last value.
   toastStore.upsert({ progress: undefined, ...options, id, type, title })
@@ -35,6 +40,7 @@ export const toast = Object.assign((title, options) => createToast('default', ti
   /** Renders your own JSX inside the toast stack, without the default styling (`glass: true` puts it on glass). */
   custom(content, options = {}) {
     const id = options.id ?? createId()
+    if (isServer) return id
     toastStore.upsert({ ...options, id, type: 'custom', jsx: typeof content === 'function' ? content(id) : content })
     return id
   },
@@ -55,7 +61,9 @@ export const toast = Object.assign((title, options) => createToast('default', ti
       else createToast(type, title, { ...options, id })
     }
 
-    Promise.resolve(typeof promise === 'function' ? promise() : promise).then(
+    // new Promise turns a function that throws right away into a rejection, so the
+    // loading toast still becomes the error toast instead of spinning forever.
+    new Promise((resolve) => resolve(typeof promise === 'function' ? promise() : promise)).then(
       (result) => settle('success', messages.success, result),
       (error) => settle('error', messages.error, error),
     )

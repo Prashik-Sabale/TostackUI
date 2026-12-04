@@ -18,9 +18,14 @@
   "types": "./types/index.d.ts",
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
-      "import": "./dist/tostack.js",
-      "require": "./dist/tostack.cjs"
+      "import": {
+        "types": "./types/index.d.ts",
+        "default": "./dist/tostack.js"
+      },
+      "require": {
+        "types": "./types/index.d.cts",
+        "default": "./dist/tostack.cjs"
+      }
     },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
@@ -42,7 +47,7 @@
   ],
   "scripts": {
     "dev": "vite --config playground/vite.config.js",
-    "build": "vite build",
+    "build": "vite build && node -e \"require('fs').copyFileSync('types/index.d.ts','types/index.d.cts')\"",
     "build:playground": "vite build --config playground/vite.config.js",
     "preview:playground": "vite preview --config playground/vite.config.js",
     "lint": "eslint .",
