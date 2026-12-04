@@ -46,6 +46,7 @@ export interface ToastOptions {
   cancelButtonStyle?: CSSProperties
   closeButton?: boolean
   richColors?: boolean
+  /** Liquid glass. A `toast.custom()` toast is glass only when this is set on it. */
   glass?: boolean | GlassOptions
   /** Allow closing by swipe and the close button. Default true. */
   dismissible?: boolean

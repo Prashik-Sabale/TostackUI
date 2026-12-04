@@ -151,4 +151,32 @@ toast.success('report.pdf uploaded', { id })`,
   <MyToast onClose={() => toast.dismiss(id)} />
 ))`,
   },
+  {
+    label: 'Custom glass',
+    run: () =>
+      toast.custom(
+        (id) => (
+          <div className="flex w-full items-center gap-3 p-4 text-sm">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-base">
+              ✨
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">Your own JSX, on glass</p>
+              <p className="text-white/65">toast.custom with glass: true</p>
+            </div>
+            <button
+              type="button"
+              className="cursor-pointer rounded-md bg-white/15 px-2 py-1 text-xs hover:bg-white/25"
+              onClick={() => toast.dismiss(id)}
+            >
+              Close
+            </button>
+          </div>
+        ),
+        { glass: true },
+      ),
+    code: `toast.custom((id) => (
+  <MyToast onClose={() => toast.dismiss(id)} />
+), { glass: true })`,
+  },
 ]

@@ -35,8 +35,10 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
   const dismissible = toast.dismissible ?? true
   const closeButton = toast.closeButton ?? toastOptions.closeButton ?? settings.closeButton
   const richColors = toast.richColors ?? settings.richColors
-  const glass = toast.glass ?? toastOptions.glass ?? settings.glass
   const isCustom = toast.jsx !== undefined
+  // A custom toast is glass only when it asks for it itself, so the Toaster-wide setting
+  // never puts a card behind JSX that already has its own look.
+  const glass = isCustom ? toast.glass : (toast.glass ?? toastOptions.glass ?? settings.glass)
   const progress = Number.isFinite(toast.progress) ? Math.min(Math.max(toast.progress, 0), 100) : null
 
   // A leaving toast keeps its last place in the stack while it animates out.
@@ -191,7 +193,7 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
       data-type={toast.type}
       data-styled={String(!isCustom)}
       data-rich-colors={String(Boolean(richColors))}
-      data-glass={String(Boolean(glass) && !isCustom)}
+      data-glass={String(Boolean(glass))}
       data-mounted={String(mounted)}
       data-removed={String(removed)}
       data-front={String(front)}

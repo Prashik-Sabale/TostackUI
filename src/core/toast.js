@@ -32,7 +32,7 @@ export const toast = Object.assign((title, options) => createToast('default', ti
   info: (title, options) => createToast('info', title, options),
   loading: (title, options) => createToast('loading', title, options),
 
-  /** Renders your own JSX inside the toast stack, without the default styling. */
+  /** Renders your own JSX inside the toast stack, without the default styling (`glass: true` puts it on glass). */
   custom(content, options = {}) {
     const id = options.id ?? createId()
     toastStore.upsert({ ...options, id, type: 'custom', jsx: typeof content === 'function' ? content(id) : content })

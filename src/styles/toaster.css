@@ -233,6 +233,15 @@
     color: var(--tnv-glass-accent, currentColor);
   }
 
+  /* A custom toast has none of the default classes, so glass draws the card itself.
+   * Its own JSX goes inside, and should leave its background transparent. */
+  [data-tostack-toast][data-glass=true][data-styled=false] {
+    border-radius: var(--tnv-radius);
+    background-color: var(--tnv-bg);
+    box-shadow: var(--tnv-shadow);
+    color: var(--tnv-fg);
+  }
+
   /* Close button becomes a small glass disc. */
   [data-glass='true'] > [data-close-button] {
     --tnv-border: rgb(255 255 255 / 0.45);

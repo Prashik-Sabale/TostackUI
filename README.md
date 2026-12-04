@@ -128,6 +128,7 @@ lit from the bottom edge in their colour.
 
 toast('Saved', { glass: true })                                           // one toast only
 toast('Plain', { glass: false })                                          // opt one toast out
+toast.custom(<MyToast />, { glass: true })                                // custom JSX on glass
 ```
 
 | Option       | Default        | Description                                          |
@@ -144,6 +145,10 @@ For full control, override the CSS variables: `--tnv-glass-blur`,
 `--tnv-glass-brightness`, `--tnv-glass-radius`, `--tnv-glass-rim` (edge colour),
 `--tnv-glass-highlight` (inner top edge), `--tnv-glass-shadow` and
 `--tnv-glass-glow` (light from the bottom).
+
+Custom toasts are glass only when the toast itself sets `glass`; the
+`<Toaster glass />` setting leaves them as you styled them. On glass, keep your
+JSX's background transparent so the glass shows through.
 
 Glass is made for imagery, colourful or dark backgrounds. On a plain white page
 the white text has little contrast; raise `opacity` or pick a darker `tint`
