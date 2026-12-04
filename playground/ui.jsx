@@ -238,7 +238,7 @@ export const GitHubIcon = ({ size = 16 }) => (
   </svg>
 )
 
-/** The Tostack mark: three stacked cards. */
+/** The TostackUI mark: three stacked cards. */
 export function Logo({ size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">

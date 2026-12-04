@@ -1,7 +1,9 @@
-# Tostack
+# TostackUI
 
 A lightweight, modern toast notification library for React: stacked toasts that
 expand on hover, swipe to dismiss, light and dark themes, and no dependencies.
+
+Published on npm as `tostack`.
 
 ## Install
 

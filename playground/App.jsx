@@ -333,7 +333,7 @@ function Nav({ dark, onToggleTheme }) {
         )}
       >
         <a href="#top" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-          <Logo /> tostack
+          <Logo /> TostackUI
           <span
             className={cx(
               'rounded-full border border-neutral-200 px-1.5 py-px text-[11px] font-medium text-neutral-500 transition-opacity duration-300 dark:border-neutral-700',
@@ -1017,7 +1017,7 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-neutral-500 sm:flex-row dark:text-neutral-400">
         <span className="flex items-center gap-2">
           <Logo size={18} />
-          <span className="font-medium text-neutral-900 dark:text-white">tostack</span>· MIT licensed · Built by Prashik Sabale
+          <span className="font-medium text-neutral-900 dark:text-white">TostackUI</span>· MIT licensed · Built by Prashik Sabale
         </span>
         <span className="flex items-center gap-5">
           <a href={DOCS_URL} className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white">

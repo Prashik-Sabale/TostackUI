@@ -75,7 +75,7 @@ export function Hero({ style, onStyle, position, onPosition, glass }) {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
-            onClick={() => toast.success('Welcome to tostack', { description: 'Hover the stack to expand it.' })}
+            onClick={() => toast.success('Welcome to TostackUI', { description: 'Hover the stack to expand it.' })}
             className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-3.5 text-sm font-medium text-white shadow-[0_1px_2px_rgb(0_0_0/0.12),inset_0_1px_0_rgb(255_255_255/0.18)] transition-all hover:bg-blue-500 active:scale-[0.97]"
           >
             <BellIcon /> Render a toast
