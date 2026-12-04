@@ -15,8 +15,10 @@
   "type": "module",
   "main": "./dist/tostack.cjs",
   "module": "./dist/tostack.js",
+  "types": "./types/index.d.ts",
   "exports": {
     ".": {
+      "types": "./types/index.d.ts",
       "import": "./dist/tostack.js",
       "require": "./dist/tostack.cjs"
     },
@@ -24,7 +26,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "types"
   ],
   "sideEffects": [
     "**/*.css"

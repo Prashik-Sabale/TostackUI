@@ -57,7 +57,9 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
   }, [])
 
   // Measure the natural height (stacked toasts are squeezed to the front toast's height).
-  // Re-measure on resize/rotation: a new width rewraps the text and changes the height.
+  // Re-measure whenever the content changes size: text rewrapping on resize/rotation,
+  // or custom JSX that grows later (an image loading, say). The <li> itself has a fixed
+  // height from the stack, so its children are observed instead.
   useLayoutEffect(() => {
     const node = ref.current
     if (!node || removed) return
@@ -69,8 +71,13 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
       onHeight(toast.id, naturalHeight)
     }
     measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure)
+      return () => window.removeEventListener('resize', measure)
+    }
+    const observer = new ResizeObserver(measure)
+    for (const child of node.children) observer.observe(child)
+    return () => observer.disconnect()
   }, [toast.id, toast.version, removed, onHeight])
 
   // Auto-close timer: pauses while paused and resumes with the remaining time.

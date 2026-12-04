@@ -9,7 +9,7 @@ expand on hover, swipe to dismiss, light and dark themes, and no dependencies.
 npm install tostack
 ```
 
-Requires `react` and `react-dom` 18 or newer.
+Requires `react` and `react-dom` 18 or newer. TypeScript types are included.
 
 ## Usage
 
@@ -26,6 +26,11 @@ export function App() {
   )
 }
 ```
+
+Mount `<Toaster />` once, near the root of your app. Every `<Toaster />` shows
+every toast, so two of them would show each toast twice. `toast()` works from any
+file, even outside React components. With the Next.js App Router, `<Toaster />`
+can go straight into your root `layout`.
 
 ## toast()
 
@@ -56,6 +61,9 @@ toast.custom((id) => <MyToast onClose={() => toast.dismiss(id)} />)
 toast.dismiss(id)   // one toast
 toast.dismiss()     // all toasts
 ```
+
+With `toast.promise`, if the user closes the loading toast before the promise
+settles, the success or error toast is not shown.
 
 Every call returns the toast id. Options for each toast:
 
@@ -96,7 +104,7 @@ Every call returns the toast id. Options for each toast:
 | `hotkey`        | `['altKey', 'KeyT']` | Keys that focus and expand the toasts                       |
 | `icons`         | —                | Replace icons per type: `{ success: <Check /> }`                |
 | `sound`         | `false`          | Play a sound when a toast appears; see [Sound](#sound)          |
-| `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `classNames` |
+| `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `glass`, `sound`, `classNames` |
 
 `toastOptions.classNames` accepts `toast`, `title`, `description`, `icon`,
 `actionButton`, `cancelButton` and `closeButton`.

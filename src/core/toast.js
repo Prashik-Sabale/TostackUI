@@ -41,10 +41,13 @@ export const toast = Object.assign((title, options) => createToast('default', ti
    * Shows a loading toast that turns into success or error when the promise settles.
    * success / error can be a value or a function of the result / error.
    * If the resolved message is null or undefined, the toast is dismissed instead.
+   * If the user closed the loading toast meanwhile, the result is not shown.
    */
   promise(promise, messages = {}, options = {}) {
     const id = createToast('loading', messages.loading, options)
     const settle = (type, message, value) => {
+      const current = toastStore.getSnapshot().find((toast) => toast.id === id)
+      if (!current || current.dismissed) return
       const title = resolveMessage(message, value)
       if (title == null) toastStore.dismiss(id)
       else createToast(type, title, { ...options, id })

@@ -81,7 +81,8 @@ export function Toaster({
       }
       if (toast.type === 'loading' || sounded.has(toast.id)) continue
       sounded.add(toast.id)
-      toPlay ??= toast.sound ?? defaultSound
+      // `||`, not `??=`: a toast with sound: false must not silence the next one.
+      toPlay ||= toast.sound ?? defaultSound
     }
     if (toPlay) playSound(toPlay)
   }, [toasts, defaultSound])

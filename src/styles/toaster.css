@@ -94,8 +94,16 @@
   [data-tostack-toast] > * {
     transition: opacity var(--duration) var(--ease);
   }
+  /* Fades out faster than a new front toast fades in, and the card clips content
+     taller than the front toast: otherwise the older text shows through the
+     still-translucent new toast and looks like a flicker. */
+  [data-expanded='false'] > [data-tostack-toast][data-front='false'] {
+    overflow: clip;
+    overflow-clip-margin: 1px; /* keeps the 1px glass rim */
+  }
   [data-expanded='false'] > [data-tostack-toast][data-front='false'] > * {
     opacity: 0;
+    transition-duration: 120ms;
   }
 
   /* ---- Expanded: full list, each toast lifted past the newer ones ---- */
