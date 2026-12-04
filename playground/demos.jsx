@@ -5,6 +5,31 @@ export const wait = (ms, fail = false) =>
     setTimeout(() => (fail ? reject(new Error('Network error')) : resolve({ name: 'Report.pdf' })), ms),
   )
 
+/** A fake upload: a progress toast that fills up, then turns into success. */
+export function simulateUpload(name, { onDone, onCancel } = {}) {
+  let timer
+  let finished = false
+  // Closing the toast mid-upload stops the updates (otherwise the next one would bring it back).
+  const cancel = () => {
+    clearInterval(timer)
+    if (!finished) onCancel?.()
+  }
+  const id = toast.loading(`Uploading ${name}`, { progress: 0, description: '0%', onDismiss: cancel })
+  let progress = 0
+  timer = setInterval(() => {
+    progress = Math.min(progress + 6 + Math.random() * 14, 100)
+    if (progress >= 100) {
+      clearInterval(timer)
+      finished = true
+      toast.success(`${name} uploaded`, { id, description: '2.4 MB · just now' })
+      onDone?.()
+      return
+    }
+    toast.loading(`Uploading ${name}`, { id, progress, description: `${Math.round(progress)}%` })
+  }, 350)
+  return id
+}
+
 /** Every toast demo on the page: what it runs, and the code shown for it. */
 export const DEMOS = [
   {
@@ -97,6 +122,15 @@ export const DEMOS = [
     code: `const id = toast.loading('Saving changes…')
 // later: update the same toast
 toast.success('Changes saved', { id })`,
+  },
+  {
+    label: 'Progress',
+    run: () => simulateUpload('report.pdf'),
+    code: `const id = toast.loading('Uploading report.pdf', { progress: 0 })
+// as the upload moves on:
+toast.loading('Uploading report.pdf', { id, progress: 64 })
+// done: no progress, so the bar goes away
+toast.success('report.pdf uploaded', { id })`,
   },
   {
     label: 'Custom',

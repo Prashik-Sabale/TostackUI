@@ -13,6 +13,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Native scrollbars and form controls follow the page theme. */
+.dark {
+  color-scheme: dark;
+}
+
 /* ---- Navbar: flat at the top, a floating liquid-glass pill once scrolled ---- */
 .liquid-nav {
   --ease: cubic-bezier(0.32, 0.72, 0, 1);

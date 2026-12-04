@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Toaster, toast } from 'tostack'
 import { DEMOS } from './demos.jsx'
+import { UseCases } from './usage.jsx'
 import {
   ArrowRightIcon,
   BellIcon,
@@ -275,6 +276,16 @@ ${demo.code}`
               <Features onRun={runDemo} glassStyle={{ blur, opacity, saturation, brightness, tint }} />
             </Section>
 
+            {/* ---------------------------------------------- real-world usage */}
+            <Section
+              id="usage"
+              eyebrow="Real-world usage"
+              title="Made for real moments."
+              subtitle="Nine everyday situations, each with the toast that fits. Try them, then copy the code."
+            >
+              <UseCases />
+            </Section>
+
             {/* ---------------------------------------------- quick start */}
             <Section id="start" eyebrow="Quick start" title="Up and running in a minute.">
               <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -308,6 +319,7 @@ const NAV_LINKS = [
   ['Playground', '#playground'],
   ['Glass', '#glass'],
   ['Features', '#features'],
+  ['Use cases', '#usage'],
   ['Quick start', '#start'],
 ]
 
@@ -356,7 +368,7 @@ function Nav({ dark, onToggleTheme }) {
         data-floating={floating}
         className={cx(
           'liquid-nav mx-auto flex items-center gap-4',
-          floating ? 'h-12 max-w-3xl translate-y-3 rounded-full pr-2 pl-4' : 'h-16 max-w-6xl rounded-none px-2',
+          floating ? 'h-12 max-w-4xl translate-y-3 rounded-full pr-2 pl-4' : 'h-16 max-w-6xl rounded-none px-2',
         )}
       >
         <a href="#top" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
@@ -367,11 +379,11 @@ function Nav({ dark, onToggleTheme }) {
               floating && 'max-sm:hidden',
             )}
           >
-            v0.1
+            v0.2
           </span>
         </a>
 
-        <div className="mx-auto hidden items-center gap-0.5 text-[13px] font-medium text-neutral-500 md:flex dark:text-neutral-400">
+        <div className="mx-auto hidden items-center gap-0.5 text-[13px] font-medium text-neutral-500 lg:flex dark:text-neutral-400">
           {NAV_LINKS.map(([label, href]) => {
             const current = active === href.slice(1)
             return (
@@ -395,7 +407,7 @@ function Nav({ dark, onToggleTheme }) {
           </a>
         </div>
 
-        <div className="ml-auto flex items-center gap-1.5 md:ml-0">
+        <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
           <a
             href={GITHUB_URL}
             target="_blank"
