@@ -54,34 +54,36 @@ function UsageCard({ title, caption, code, Scene }) {
           </>
         )}
       </div>
-      <div className="flex flex-wrap items-start justify-between gap-3 px-3 pt-4 pb-3">
-        <div className="min-w-0 flex-1 basis-48">
-          <h3 className="flex items-center gap-1.5 text-sm font-semibold">
-            {title}
-            <span className="text-neutral-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-500 dark:text-neutral-600">
-              <ArrowIcon />
-            </span>
-          </h3>
-          <p className="mt-1 text-[13px] leading-relaxed text-neutral-500 dark:text-neutral-400">{caption}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={run}
-            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-3 text-[13px] font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-all hover:bg-blue-500 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
-          >
-            <PlayIcon /> Try it
-          </button>
-          <Segmented
-            label={`${title}: preview or code`}
-            value={tab}
-            onChange={setTab}
-            options={[
-              { value: 'preview', label: 'Preview' },
-              { value: 'code', label: 'Code' },
-            ]}
-          />
-        </div>
+      <div className="px-3 pt-4">
+        <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+          {title}
+          <span className="text-neutral-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-500 dark:text-neutral-600">
+            <ArrowIcon />
+          </span>
+        </h3>
+        <p className="mt-1 text-[13px] leading-relaxed text-neutral-500 dark:text-neutral-400">{caption}</p>
+      </div>
+      {/* Toolbar: what you are looking at on the left, the action on the right. */}
+      <div className="mt-auto flex items-center justify-between gap-2 px-1 pt-4 pb-1">
+        <Segmented
+          label={`${title}: preview or code`}
+          value={tab}
+          onChange={setTab}
+          options={[
+            { value: 'preview', label: 'Preview' },
+            { value: 'code', label: 'Code' },
+          ]}
+        />
+        <button
+          type="button"
+          onClick={run}
+          className="group/try inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-neutral-900 pr-4 pl-1.5 text-[13px] font-medium text-white shadow-[0_1px_2px_rgb(0_0_0/0.15),inset_0_1px_0_rgb(255_255_255/0.12)] transition-all hover:bg-neutral-800 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+        >
+          <span className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white transition-transform group-hover/try:scale-105">
+            <PlayIcon />
+          </span>
+          Try it
+        </button>
       </div>
     </article>
   )

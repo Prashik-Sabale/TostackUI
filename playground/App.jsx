@@ -23,7 +23,7 @@ import {
 const cx = (...classes) => classes.filter(Boolean).join(' ')
 
 const GITHUB_URL = 'https://github.com/Prashik-Sabale/TostackUI'
-const DOCS_URL = `${GITHUB_URL}#readme`
+const DOCS_URL = '/docs/'
 
 const POSITIONS = [
   ['top-left', 'top-center', 'top-right'],
