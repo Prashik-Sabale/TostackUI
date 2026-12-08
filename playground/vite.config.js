@@ -18,6 +18,7 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: /^tostack\/styles\.css$/, replacement: fromRoot('src/styles/index.css') },
+      { find: /^tostack\/animated-icons$/, replacement: fromRoot('src/animated-icons.jsx') },
       { find: /^tostack$/, replacement: fromRoot('src/index.js') },
     ],
   },

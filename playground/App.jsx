@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Toaster, toast } from 'tostack'
+import { animatedIcons } from 'tostack/animated-icons'
 import { DEMOS } from './demos.jsx'
 import { UseCases } from './usage.jsx'
 import { Hero } from './hero.jsx'
@@ -53,8 +54,9 @@ function formatGlass(glass) {
   return `{{ ${entries.join(', ')} }}`
 }
 
-function toasterCode({ position, theme, richColors, closeButton, expand, sound, glass }) {
+function toasterCode({ position, theme, richColors, closeButton, expand, sound, glass, animated }) {
   const props = []
+  if (animated) props.push('icons={animatedIcons}')
   if (position !== 'bottom-right') props.push(`position="${position}"`)
   if (theme !== 'light') props.push(`theme="${theme}"`)
   if (richColors) props.push('richColors')
@@ -76,6 +78,7 @@ export function App() {
   const [closeButton, setCloseButton] = useState(false)
   const [expand, setExpand] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
+  const [animatedOn, setAnimatedOn] = useState(true)
   const [glassOn, setGlassOn] = useState(false)
   const [blur, setBlur] = useState(20)
   const [opacity, setOpacity] = useState(0.35)
@@ -94,10 +97,10 @@ export function App() {
   }
 
   const code = `import { Toaster, toast } from 'tostack'
-import 'tostack/styles.css'
+${animatedOn ? "import { animatedIcons } from 'tostack/animated-icons'\n" : ''}import 'tostack/styles.css'
 
 // once, near the root of your app
-${toasterCode({ position, theme, richColors, closeButton, expand, sound: soundOn, glass })}
+${toasterCode({ position, theme, richColors, closeButton, expand, sound: soundOn, glass, animated: animatedOn })}
 
 // anywhere in your app
 ${demo.code}`
@@ -181,6 +184,12 @@ ${demo.code}`
                   <Switch label="Close button" hint="On every toast" checked={closeButton} onChange={setCloseButton} />
                   <Switch label="Always expanded" hint="No stacking" checked={expand} onChange={setExpand} />
                   <Switch label="Sound" hint="A tone on each toast" checked={soundOn} onChange={setSoundOn} />
+                  <Switch
+                    label="Animated icons"
+                    hint="Opt-in, from tostack/animated-icons"
+                    checked={animatedOn}
+                    onChange={setAnimatedOn}
+                  />
                 </div>
               </Group>
             </Card>
@@ -269,6 +278,7 @@ ${demo.code}`
         theme={theme}
         richColors={richColors}
         closeButton={closeButton}
+        icons={animatedOn ? animatedIcons : undefined}
         expand={expand}
         glass={glass}
         sound={soundOn}

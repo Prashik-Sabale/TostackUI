@@ -28,6 +28,16 @@
       }
     },
     "./styles.css": "./dist/styles.css",
+    "./animated-icons": {
+      "import": {
+        "types": "./types/animated-icons.d.ts",
+        "default": "./dist/animated-icons.js"
+      },
+      "require": {
+        "types": "./types/animated-icons.d.cts",
+        "default": "./dist/animated-icons.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -47,7 +57,7 @@
   ],
   "scripts": {
     "dev": "vite --config playground/vite.config.js",
-    "build": "vite build && node -e \"require('fs').copyFileSync('types/index.d.ts','types/index.d.cts')\"",
+    "build": "vite build && node -e \"const fs=require('fs');fs.copyFileSync('types/index.d.ts','types/index.d.cts');fs.copyFileSync('types/animated-icons.d.ts','types/animated-icons.d.cts')\"",
     "build:playground": "vite build --config playground/vite.config.js",
     "preview:playground": "vite preview --config playground/vite.config.js",
     "lint": "eslint .",
@@ -55,9 +65,16 @@
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "@animateicons/react": ">=0.13.1 <1"
+  },
+  "peerDependenciesMeta": {
+    "@animateicons/react": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@animateicons/react": "^0.13.1",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",

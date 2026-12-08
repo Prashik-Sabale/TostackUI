@@ -110,7 +110,7 @@ Every call returns the toast id. Options for each toast:
 | `offset`        | `32`             | Distance from the screen edge (number = px, or any CSS length)  |
 | `mobileOffset`  | `16`             | Distance from the edge on screens up to 600px wide              |
 | `hotkey`        | `['altKey', 'KeyT']` | Keys that focus and expand the toasts                       |
-| `icons`         | —                | Replace icons per type: `{ success: <Check /> }`                |
+| `icons`         | —                | Replace icons per type or the close button: `{ success: <Check />, close: <X /> }`; see [Animated icons](#animated-icons) |
 | `sound`         | `false`          | Play a sound when a toast appears; see [Sound](#sound)          |
 | `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `glass`, `sound`, `classNames` |
 
@@ -156,6 +156,28 @@ JSX's background transparent so the glass shows through.
 Glass is made for imagery, colourful or dark backgrounds. On a plain white page
 the white text has little contrast; raise `opacity` or pick a darker `tint`
 there. Browsers without `backdrop-filter` show a plain translucent toast instead.
+
+## Animated icons
+
+Opt-in Lucide icons that play a short animation when a toast appears (the
+close icon animates on hover), from [AnimateIcons](https://animateicons.in).
+They live in a separate entry point, so the main package stays
+dependency-free and only apps that use them pay for the animation code
+(about 30 kB gzipped).
+
+```bash
+npm install @animateicons/react
+```
+
+```jsx
+import { Toaster } from 'tostack'
+import { animatedIcons } from 'tostack/animated-icons'
+
+<Toaster icons={animatedIcons} />
+```
+
+Mix them with your own: `icons={{ ...animatedIcons, success: <MyCheck /> }}`.
+With reduced motion the icons stay still.
 
 ## Sound
 

@@ -140,8 +140,8 @@ export interface ToasterProps {
   mobileOffset?: number | string
   /** Keys that focus and expand the toasts. Default ['altKey', 'KeyT']; [] turns it off. */
   hotkey?: string[]
-  /** Replace the icon of a toast type. */
-  icons?: Partial<Record<'success' | 'error' | 'warning' | 'info' | 'loading', ReactNode>>
+  /** Replace the icon of a toast type, or of the close button (`close`). */
+  icons?: Partial<Record<'success' | 'error' | 'warning' | 'info' | 'loading' | 'close', ReactNode>>
   glass?: boolean | GlassOptions
   /** Play a sound when a toast appears. Default false. */
   sound?: ToastSound

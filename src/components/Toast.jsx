@@ -228,7 +228,7 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
           className={cn(CLOSE_BUTTON_CLASS, classNames.closeButton)}
           onClick={() => toastStore.dismiss(toast.id)}
         >
-          <CloseIcon />
+          {settings.icons?.close ?? <CloseIcon />}
         </button>
       )}
 
