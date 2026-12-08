@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Toaster, toast, useToasts } from 'tostack'
+import { animatedIcons } from 'tostack/animated-icons'
 import { simulateUpload, wait } from '../demos.jsx'
 import { Code, CopyButton, GitHubIcon, Logo, MoonIcon, SunIcon } from '../ui.jsx'
 
@@ -178,7 +179,7 @@ export function Docs() {
           </aside>
         </div>
 
-        <Toaster theme={dark ? 'dark' : 'light'} />
+        <Toaster theme={dark ? 'dark' : 'light'} icons={animatedIcons} />
       </div>
     </div>
   )
@@ -806,7 +807,7 @@ toast.dismiss()    // every toast`}
             ['offset', 'number | string', '32', 'Distance from the screen edge.'],
             ['mobileOffset', 'number | string', '16', 'Distance from the edge on screens up to 600px wide.'],
             ['hotkey', 'string[]', "['altKey', 'KeyT']", 'Keys that focus and expand the toasts; [] turns it off.'],
-            ['icons', 'Partial<Record<type, ReactNode>>', '—', 'Replace the icon of a type.'],
+            ['icons', 'Partial<Record<type | "close", ReactNode>>', '—', 'Replace the icon of a type or the close button. Animated set: tostack/animated-icons.'],
             ['sound', 'boolean | string | { src, volume }', 'false', 'Play a sound when a toast appears.'],
             ['toastOptions', 'object', '{}', 'Defaults for every toast: className, style, duration, closeButton, glass, sound, classNames.'],
             ['containerAriaLabel', 'string', "'Notifications'", 'Accessible name of the notification region.'],

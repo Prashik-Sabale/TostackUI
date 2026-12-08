@@ -274,6 +274,18 @@
     animation: tnv-spinner-fade 1.2s linear infinite;
   }
 
+  /* Spinning wrapper for a loading icon that does not animate on its own
+     (used by tostack/animated-icons). */
+  [data-tostack-spin] {
+    display: flex;
+    animation: tnv-spin 0.9s linear infinite;
+  }
+  @keyframes tnv-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   @keyframes tnv-spinner-fade {
     from {
       opacity: 1;

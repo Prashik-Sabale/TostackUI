@@ -9,6 +9,7 @@ import { defineConfig } from 'vite'
  *   dist/tostack.js   ESM  (package.json "exports.import")
  *   dist/tostack.cjs  CJS  (package.json "exports.require")
  *   dist/styles.css       compiled Tailwind CSS ("tostack/styles.css")
+ *   dist/animated-icons.{js,cjs}  opt-in animated icons ("tostack/animated-icons")
  *
  * The playground has its own config: playground/vite.config.js
  */
@@ -20,15 +21,19 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
     lib: {
-      entry: fileURLToPath(new URL('./src/index.js', import.meta.url)),
+      entry: {
+        tostack: fileURLToPath(new URL('./src/index.js', import.meta.url)),
+        'animated-icons': fileURLToPath(new URL('./src/animated-icons.jsx', import.meta.url)),
+      },
       formats: ['es', 'cjs'],
-      fileName: (format) => (format === 'es' ? 'tostack.js' : 'tostack.cjs'),
+      fileName: (format, name) => `${name}.${format === 'es' ? 'js' : 'cjs'}`,
       cssFileName: 'styles',
     },
     rollupOptions: {
       // React must come from the consumer's app, never bundled
-      // (two copies of React break hooks).
-      external: [/^react($|\/)/, /^react-dom($|\/)/],
+      // (two copies of React break hooks). The animated icons are an optional
+      // peer dependency, installed by the apps that use them.
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@animateicons\//],
       output: {
         // Marks the bundle as a client module for React Server Components (e.g. Next.js App Router).
         banner: "'use client';",
