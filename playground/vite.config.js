@@ -25,12 +25,5 @@ export default defineConfig({
   build: {
     outDir: fromRoot('playground-dist'),
     emptyOutDir: true,
-    // Two pages: the landing page and the docs at /docs/.
-    rollupOptions: {
-      input: {
-        main: fileURLToPath(new URL('index.html', import.meta.url)),
-        docs: fileURLToPath(new URL('docs/index.html', import.meta.url)),
-      },
-    },
   },
 })
