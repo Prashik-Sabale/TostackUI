@@ -36,6 +36,31 @@ html {
   }
 }
 
+/* ---- Bottom blur: content softens and fades as it scrolls off the bottom edge ----
+   A fixed backdrop blur, masked so it is full strength at the bottom and gone at
+   the top, plus a fade to the page colour. Sits under the navbar (z-40) and toasts. */
+.bottom-blur {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 30;
+  height: clamp(120px, 28vh, 300px);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+}
+.bottom-blur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(255 255 255 / 0.6), transparent);
+}
+.dark .bottom-blur::after {
+  background: linear-gradient(to top, rgb(10 10 10 / 0.6), transparent);
+}
+
 /* Native scrollbars and form controls follow the page theme. */
 .dark {
   color-scheme: dark;
