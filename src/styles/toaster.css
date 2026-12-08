@@ -105,6 +105,12 @@
     opacity: 0;
     transition-duration: 120ms;
   }
+  /* A new toast waits two frames before it starts fading in. Until then the toast it
+     displaced keeps its content, so the two cross-fade instead of showing an empty
+     card for a moment (a visible blink when toasts are added in quick succession). */
+  [data-expanded='false'] > [data-tostack-toast][data-front='true'][data-mounted='false'] ~ [data-index='1'] > * {
+    opacity: 1;
+  }
 
   /* ---- Expanded: full list, each toast lifted past the newer ones ---- */
   [data-expanded='true'] > [data-tostack-toast] {
