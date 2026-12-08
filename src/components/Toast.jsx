@@ -197,6 +197,7 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
       data-mounted={String(mounted)}
       data-removed={String(removed)}
       data-front={String(front)}
+      data-index={place.index}
       data-visible={String(visible)}
       data-swiping={String(swipe.active)}
       data-swiped-out={String(Boolean(swipeOut))}
