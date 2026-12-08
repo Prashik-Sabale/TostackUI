@@ -261,6 +261,9 @@ ${demo.code}`
         <Footer />
       </div>
 
+      {/* Fixed, fading blur along the bottom edge of the viewport */}
+      <div aria-hidden="true" className="bottom-blur" />
+
       <Toaster
         position={position}
         theme={theme}
