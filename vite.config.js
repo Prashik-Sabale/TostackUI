@@ -8,8 +8,8 @@ import { defineConfig } from 'vite'
  *
  *   dist/tostack.js   ESM  (package.json "exports.import")
  *   dist/tostack.cjs  CJS  (package.json "exports.require")
- *   dist/styles.css       compiled Tailwind CSS ("tostack/styles.css")
- *   dist/animated-icons.{js,cjs}  opt-in animated icons ("tostack/animated-icons")
+ *   dist/styles.css       compiled Tailwind CSS ("tostackui/styles.css")
+ *   dist/animated-icons.{js,cjs}  opt-in animated icons ("tostackui/animated-icons")
  *
  * The playground has its own config: playground/vite.config.js
  */

@@ -3,12 +3,12 @@
 A lightweight, modern toast notification library for React: stacked toasts that
 expand on hover, swipe to dismiss, light and dark themes, and no dependencies.
 
-Published on npm as `tostack`.
+Published on npm as `tostackui`.
 
 ## Install
 
 ```bash
-npm install tostack
+npm install tostackui
 ```
 
 Requires `react` and `react-dom` 18 or newer. TypeScript types are included.
@@ -16,8 +16,8 @@ Requires `react` and `react-dom` 18 or newer. TypeScript types are included.
 ## Usage
 
 ```jsx
-import { Toaster, toast } from 'tostack'
-import 'tostack/styles.css'
+import { Toaster, toast } from 'tostackui'
+import 'tostackui/styles.css'
 
 export function App() {
   return (
@@ -170,8 +170,8 @@ npm install @animateicons/react
 ```
 
 ```jsx
-import { Toaster } from 'tostack'
-import { animatedIcons } from 'tostack/animated-icons'
+import { Toaster } from 'tostackui'
+import { animatedIcons } from 'tostackui/animated-icons'
 
 <Toaster icons={animatedIcons} />
 ```

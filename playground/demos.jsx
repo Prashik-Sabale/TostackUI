@@ -1,4 +1,4 @@
-import { toast } from 'tostack'
+import { toast } from 'tostackui'
 
 export const wait = (ms, fail = false) =>
   new Promise((resolve, reject) =>

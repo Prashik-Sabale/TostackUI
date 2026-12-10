@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { toast } from 'tostack'
+import { toast } from 'tostackui'
 import { wait } from './demos.jsx'
 import { ArrowRightIcon, BellIcon, CopyButton } from './ui.jsx'
 
@@ -81,8 +81,8 @@ export function Hero({ style, onStyle, position, onPosition, glass }) {
             <BellIcon /> Render a toast
           </button>
           <span className="inline-flex h-9 items-center gap-1 rounded-xl border border-neutral-200 bg-white pr-0.5 pl-3.5 font-mono text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.04)] dark:border-neutral-800 dark:bg-neutral-900">
-            <span className="text-neutral-400 select-none">$</span> npm i tostack
-            <CopyButton text="npm install tostack" />
+            <span className="text-neutral-400 select-none">$</span> npm i tostackui
+            <CopyButton text="npm install tostackui" />
           </span>
         </div>
 

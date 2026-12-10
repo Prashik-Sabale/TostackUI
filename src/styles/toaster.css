@@ -280,7 +280,7 @@
   }
 
   /* Spinning wrapper for a loading icon that does not animate on its own
-     (used by tostack/animated-icons). */
+     (used by tostackui/animated-icons). */
   [data-tostack-spin] {
     display: flex;
     animation: tnv-spin 0.9s linear infinite;

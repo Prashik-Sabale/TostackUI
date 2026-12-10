@@ -1,5 +1,5 @@
 {
-  "name": "tostack",
+  "name": "tostackui",
   "version": "0.2.0",
   "description": "A lightweight, modern toast notification library for React.",
   "license": "MIT",

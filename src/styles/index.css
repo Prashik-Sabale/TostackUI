@@ -1,5 +1,5 @@
 /*
- * tostack stylesheet — compiled to dist/styles.css.
+ * tostackui stylesheet — compiled to dist/styles.css.
  *
  * - No Preflight: a library must never reset the host app's base styles.
  * - Prefix `tn`: utilities are written `tn:flex`, and theme variables become

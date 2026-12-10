@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
  * Needs the optional peer dependency `@animateicons/react`.
  *
  * @example
- * import { animatedIcons } from 'tostack/animated-icons'
+ * import { animatedIcons } from 'tostackui/animated-icons'
  * <Toaster icons={animatedIcons} />
  */
 export declare const animatedIcons: {
