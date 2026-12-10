@@ -101,9 +101,14 @@
     overflow: clip;
     overflow-clip-margin: 1px; /* keeps the 1px glass rim */
   }
+  /* The delay holds the old text until the new toast (fading in over 250ms) is
+     mostly opaque. Fading it at once leaves the old card showing with no text
+     through the still-faint new toast: a blank blink each time a toast is added
+     on top of another. */
   [data-expanded='false'] > [data-tostack-toast][data-front='false'] > * {
     opacity: 0;
     transition-duration: 120ms;
+    transition-delay: 150ms;
   }
   /* A new toast waits two frames before it starts fading in. Until then the toast it
      displaced keeps its content, so the two cross-fade instead of showing an empty
@@ -275,7 +280,7 @@
   }
 
   /* Spinning wrapper for a loading icon that does not animate on its own
-     (used by tostack/animated-icons). */
+     (used by tostackui/animated-icons). */
   [data-tostack-spin] {
     display: flex;
     animation: tnv-spin 0.9s linear infinite;

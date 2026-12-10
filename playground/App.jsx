@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Toaster, toast } from 'tostack'
-import { animatedIcons } from 'tostack/animated-icons'
+import { Toaster, toast } from 'tostackui'
+import { animatedIcons } from 'tostackui/animated-icons'
 import { DEMOS } from './demos.jsx'
 import { UseCases } from './usage.jsx'
 import { Hero } from './hero.jsx'
@@ -86,8 +86,8 @@ export function App() {
     d.run()
   }
 
-  const code = `import { Toaster, toast } from 'tostack'
-${animatedOn ? "import { animatedIcons } from 'tostack/animated-icons'\n" : ''}import 'tostack/styles.css'
+  const code = `import { Toaster, toast } from 'tostackui'
+${animatedOn ? "import { animatedIcons } from 'tostackui/animated-icons'\n" : ''}import 'tostackui/styles.css'
 
 // once, near the root of your app
 ${toasterCode({ position, theme, richColors, closeButton, expand, sound: soundOn, glass, animated: animatedOn })}
@@ -176,7 +176,7 @@ ${demo.code}`
                   <Switch label="Sound" hint="A tone on each toast" checked={soundOn} onChange={setSoundOn} />
                   <Switch
                     label="Animated icons"
-                    hint="Opt-in, from tostack/animated-icons"
+                    hint="Opt-in, from tostackui/animated-icons"
                     checked={animatedOn}
                     onChange={setAnimatedOn}
                   />
@@ -740,18 +740,18 @@ function Features({ onRun, glassStyle }) {
 /* ------------------------------------------------------------------ quick start */
 
 const INSTALL = {
-  npm: 'npm install tostack',
-  pnpm: 'pnpm add tostack',
-  yarn: 'yarn add tostack',
-  bun: 'bun add tostack',
+  npm: 'npm install tostackui',
+  pnpm: 'pnpm add tostackui',
+  yarn: 'yarn add tostackui',
+  bun: 'bun add tostackui',
 }
 
 const SETUP = {
   Vite: {
     file: 'src/main.jsx',
     code: `import { createRoot } from 'react-dom/client'
-import { Toaster } from 'tostack'
-import 'tostack/styles.css'
+import { Toaster } from 'tostackui'
+import 'tostackui/styles.css'
 import App from './App'
 
 createRoot(document.getElementById('root')).render(
@@ -763,8 +763,8 @@ createRoot(document.getElementById('root')).render(
   },
   'Next.js': {
     file: 'app/layout.tsx',
-    code: `import { Toaster } from 'tostack'
-import 'tostack/styles.css'
+    code: `import { Toaster } from 'tostackui'
+import 'tostackui/styles.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -779,7 +779,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   },
 }
 
-const USE_CODE = `import { toast } from 'tostack'
+const USE_CODE = `import { toast } from 'tostackui'
 
 export function SaveButton() {
   return (

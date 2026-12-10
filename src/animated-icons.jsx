@@ -1,5 +1,5 @@
 /*
- * Opt-in animated icons: `import { animatedIcons } from 'tostack/animated-icons'`,
+ * Opt-in animated icons: `import { animatedIcons } from 'tostackui/animated-icons'`,
  * then `<Toaster icons={animatedIcons} />`.
  *
  * A separate entry point so the main package stays dependency-free: only apps

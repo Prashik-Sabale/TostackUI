@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { toast } from 'tostack'
+import { toast } from 'tostackui'
 import { simulateUpload, wait } from './demos.jsx'
 import { Code, CopyButton, Segmented } from './ui.jsx'
 
