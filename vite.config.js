@@ -13,8 +13,28 @@ import { defineConfig } from 'vite'
  *
  * The playground has its own config: playground/vite.config.js
  */
+/**
+ * The built-in sound is an mp3 inlined as a data URL in its own chunk. A source map
+ * of that chunk would only repeat the sound as text (about 85 kB per format) and
+ * points at nothing useful, so it is left out of the package.
+ */
+function noSoundSourcemaps() {
+  return {
+    name: 'tostackui:no-sound-sourcemaps',
+    generateBundle(_, bundle) {
+      for (const [fileName, chunk] of Object.entries(bundle)) {
+        if (chunk.type !== 'chunk' || !chunk.facadeModuleId?.endsWith('.mp3')) continue
+        delete bundle[`${fileName}.map`]
+        chunk.code = chunk.code.replace(/\n?\/\/# sourceMappingURL=\S+\s*$/, '\n')
+        chunk.map = null
+        chunk.sourcemapFileName = null
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), noSoundSourcemaps()],
   publicDir: false,
   build: {
     outDir: 'dist',
