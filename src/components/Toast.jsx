@@ -42,12 +42,13 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
   const progress = Number.isFinite(toast.progress) ? Math.min(Math.max(toast.progress, 0), 100) : null
 
   // A leaving toast keeps its last place in the stack while it animates out.
-  const [frozen, setFrozen] = useState({ index, lift, zIndex })
+  // zIndex is not frozen: ToastList gives every toast, leaving or not, its stacking order.
+  const [frozen, setFrozen] = useState({ index, lift })
   const live = !removed && index !== undefined
-  if (live && (frozen.index !== index || frozen.lift !== lift || frozen.zIndex !== zIndex)) {
-    setFrozen({ index, lift, zIndex })
+  if (live && (frozen.index !== index || frozen.lift !== lift)) {
+    setFrozen({ index, lift })
   }
-  const place = live ? { index, lift, zIndex } : frozen
+  const place = live ? { index, lift } : frozen
   const front = place.index === 0
   const visible = place.index < settings.visibleToasts
 
@@ -210,7 +211,7 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
         ...toast.style,
         '--index': place.index,
         '--lift': `${place.lift}px`,
-        '--z': place.zIndex,
+        '--z': zIndex,
         '--initial-height': `${height ?? 0}px`,
         '--swipe-x': swipeOffset('x'),
         '--swipe-y': swipeOffset('y'),

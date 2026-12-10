@@ -37,9 +37,15 @@ export function ToastList({ position, toasts, settings, forceExpanded, documentH
   const layout = new Map()
   let heightBefore = 0
   active.forEach((toast, index) => {
-    layout.set(toast.id, { index, lift: heightBefore + index * settings.gap, zIndex: active.length - index })
+    layout.set(toast.id, { index, lift: heightBefore + index * settings.gap })
     heightBefore += heights[toast.id] ?? 0
   })
+
+  // Stacking order goes by age over every toast, leaving ones included, so a newer
+  // toast is always drawn above an older one. Numbering only the live toasts let a
+  // leaving toast tie with the front one and, being later in the DOM, paint over it:
+  // a blank card covering the front toast while the one behind it animated out.
+  const zIndexOf = new Map(newestFirst.map((toast, position) => [toast.id, newestFirst.length - position]))
 
   const shown = active.slice(0, settings.visibleToasts)
   const frontHeight = heights[active[0]?.id] ?? 0
@@ -94,7 +100,7 @@ export function ToastList({ position, toasts, settings, forceExpanded, documentH
             settings={settings}
             index={place?.index}
             lift={place?.lift}
-            zIndex={place?.zIndex}
+            zIndex={zIndexOf.get(toast.id)}
             height={heights[toast.id]}
             paused={paused}
             position={position}
