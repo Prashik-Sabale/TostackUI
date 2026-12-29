@@ -85,7 +85,7 @@ export function SiteNav({ dark, onToggleTheme }) {
               floating && 'max-sm:hidden',
             )}
           >
-            v0.2
+            v0.3
           </span>
         </a>
 
