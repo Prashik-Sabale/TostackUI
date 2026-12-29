@@ -133,6 +133,22 @@ toast.loading('Uploading report.pdf', { id, progress: 64 })
 toast.success('report.pdf uploaded', { id })`,
   },
   {
+    label: 'Timestamp',
+    run: () =>
+      toast('New message from Maya', {
+        description: 'Are we still on for lunch?',
+        timestamp: true,
+        duration: Infinity,
+        closeButton: true,
+      }),
+    code: `toast('New message from Maya', {
+  description: 'Are we still on for lunch?',
+  timestamp: true,
+  duration: Infinity,
+  closeButton: true,
+})`,
+  },
+  {
     label: 'Custom',
     run: () =>
       toast.custom((id) => (

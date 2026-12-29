@@ -38,13 +38,14 @@ function formatGlass(glass) {
   return `{{ ${entries.join(', ')} }}`
 }
 
-function toasterCode({ position, theme, richColors, closeButton, expand, sound, glass, animated }) {
+function toasterCode({ position, theme, richColors, closeButton, timestamp, expand, sound, glass, animated }) {
   const props = []
   if (animated) props.push('icons={animatedIcons}')
   if (position !== 'bottom-right') props.push(`position="${position}"`)
   if (theme !== 'light') props.push(`theme="${theme}"`)
   if (richColors) props.push('richColors')
   if (closeButton) props.push('closeButton')
+  if (timestamp) props.push('timestamp')
   if (expand) props.push('expand')
   if (sound) props.push('sound')
   if (glass) props.push(`glass=${formatGlass(glass)}`)
@@ -68,6 +69,7 @@ export function App() {
   }, [])
   const [richColors, setRichColors] = useState(false)
   const [closeButton, setCloseButton] = useState(false)
+  const [timestamp, setTimestamp] = useState(false)
   const [expand, setExpand] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
   const [animatedOn, setAnimatedOn] = useState(true)
@@ -90,7 +92,7 @@ export function App() {
 ${animatedOn ? "import { animatedIcons } from 'tostackui/animated-icons'\n" : ''}import 'tostackui/styles.css'
 
 // once, near the root of your app
-${toasterCode({ position, theme, richColors, closeButton, expand, sound: soundOn, glass, animated: animatedOn })}
+${toasterCode({ position, theme, richColors, closeButton, timestamp, expand, sound: soundOn, glass, animated: animatedOn })}
 
 // anywhere in your app
 ${demo.code}`
@@ -172,6 +174,7 @@ ${demo.code}`
                 <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                   <Switch label="Rich colors" hint="Tinted by type" checked={richColors} onChange={setRichColors} />
                   <Switch label="Close button" hint="On every toast" checked={closeButton} onChange={setCloseButton} />
+                  <Switch label="Timestamp" hint="Just now, 1m ago…" checked={timestamp} onChange={setTimestamp} />
                   <Switch label="Always expanded" hint="No stacking" checked={expand} onChange={setExpand} />
                   <Switch label="Sound" hint="A tone on each toast" checked={soundOn} onChange={setSoundOn} />
                   <Switch
@@ -268,6 +271,7 @@ ${demo.code}`
         theme={theme}
         richColors={richColors}
         closeButton={closeButton}
+        timestamp={timestamp}
         icons={animatedOn ? animatedIcons : undefined}
         expand={expand}
         glass={glass}

@@ -83,6 +83,7 @@ Every call returns the toast id. Options for each toast:
 | `action`      | —       | `{ label, onClick }` or your own JSX              |
 | `cancel`      | —       | `{ label, onClick }` or your own JSX              |
 | `closeButton` | `false` | Show the close button                             |
+| `timestamp`   | `false` | Show the toast's age: "just now", "1m ago", …      |
 | `richColors`  | `false` | Tint the toast with its type's colours            |
 | `glass`       | `false` | Liquid glass look; see [Liquid glass](#liquid-glass) |
 | `dismissible` | `true`  | Allow closing by swipe                            |
@@ -104,6 +105,7 @@ Every call returns the toast id. Options for each toast:
 | `glass`         | `false`          | Liquid glass toasts: `true` or `{ blur, opacity, saturation }`  |
 | `expand`        | `false`          | Always show toasts expanded instead of stacked                  |
 | `closeButton`   | `false`          | Close button on every toast                                     |
+| `timestamp`     | `false`          | Show each toast's age: "just now", "1m ago", …; see [Timestamp](#timestamp) |
 | `visibleToasts` | `3`              | How many toasts are visible at once                             |
 | `duration`      | `4000`           | Default duration in ms                                          |
 | `gap`           | `14`             | Space between expanded toasts (px)                              |
@@ -112,10 +114,10 @@ Every call returns the toast id. Options for each toast:
 | `hotkey`        | `['altKey', 'KeyT']` | Keys that focus and expand the toasts                       |
 | `icons`         | —                | Replace icons per type or the close button: `{ success: <Check />, close: <X /> }`; see [Animated icons](#animated-icons) |
 | `sound`         | `false`          | Play a sound when a toast appears; see [Sound](#sound)          |
-| `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `glass`, `sound`, `classNames` |
+| `toastOptions`  | `{}`             | Defaults for every toast: `className`, `style`, `duration`, `closeButton`, `timestamp`, `glass`, `sound`, `classNames` |
 
 `toastOptions.classNames` accepts `toast`, `title`, `description`, `icon`,
-`actionButton`, `cancelButton`, `closeButton` and `progress`.
+`actionButton`, `cancelButton`, `closeButton`, `timestamp` and `progress`.
 
 ## Liquid glass
 
@@ -198,6 +200,17 @@ toast('Quiet update', { sound: false })                 // silence one toast
 `volume` is 0–1 (default `0.5`). The built-in tone is downloaded only when sound
 is first used. Browsers block audio until the user has clicked or typed on the
 page, so a toast that appears before that stays silent.
+
+## Timestamp
+
+```jsx
+<Toaster timestamp />                       // every toast
+toast('New message', { timestamp: true })   // one toast; `false` hides it
+```
+
+Shows "just now" for the first minute, then "1m ago", "1h ago", "1d ago", and
+keeps itself up to date. It starts over when a toast changes type (loading →
+success), but not on progress updates. `toast.custom()` toasts don't get one.
 
 ## Behaviour
 

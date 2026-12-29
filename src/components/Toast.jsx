@@ -5,6 +5,7 @@ import { cn } from '../utils/cn.js'
 import { getGlassStyle } from '../variants/glass.js'
 import { getTypeIcon } from '../variants/index.js'
 import { CloseIcon } from './icons.jsx'
+import { Timestamp } from './Timestamp.jsx'
 
 const TOAST_CLASS =
   'tn:flex tn:w-full tn:items-center tn:gap-1.5 tn:rounded-toast tn:border tn:border-toast-border tn:bg-toast tn:p-4 tn:text-[13px] tn:text-toast-fg tn:shadow-toast'
@@ -34,6 +35,7 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
   const duration = toast.duration ?? toastOptions.duration ?? settings.duration
   const dismissible = toast.dismissible ?? true
   const closeButton = toast.closeButton ?? toastOptions.closeButton ?? settings.closeButton
+  const timestamp = toast.timestamp ?? toastOptions.timestamp ?? settings.timestamp
   const richColors = toast.richColors ?? settings.richColors
   const isCustom = toast.jsx !== undefined
   // A custom toast is glass only when it asks for it itself, so the Toaster-wide setting
@@ -184,6 +186,12 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
   const icon =
     toast.icon !== undefined ? toast.icon : settingsIcon !== undefined ? settingsIcon : getTypeIcon(toast.type)
 
+  const title = toast.title != null && (
+    <div data-title="" className={cn('tn:font-medium tn:leading-normal', classNames.title)}>
+      {toast.title}
+    </div>
+  )
+
   const swipeOffset = (axis) =>
     swipeOut?.axis === axis ? `${swipeOut.sign * 110}%` : `${axis === 'x' ? swipe.x : swipe.y}px`
 
@@ -242,11 +250,14 @@ export function Toast({ toast, settings, index, lift, zIndex, height, paused, po
               {icon}
             </div>
           )}
-          <div data-content="" className="tn:flex tn:min-w-0 tn:flex-col tn:gap-0.5">
-            {toast.title != null && (
-              <div data-title="" className={cn('tn:font-medium tn:leading-normal', classNames.title)}>
-                {toast.title}
+          <div data-content="" className={cn('tn:flex tn:min-w-0 tn:flex-col tn:gap-0.5', timestamp && 'tn:grow')}>
+            {timestamp ? (
+              <div className="tn:flex tn:items-baseline tn:gap-2">
+                {title}
+                <Timestamp createdAt={toast.createdAt} className={classNames.timestamp} />
               </div>
+            ) : (
+              title
             )}
             {toast.description != null && (
               <div data-description="" className={cn('tn:leading-normal tn:text-toast-muted', classNames.description)}>

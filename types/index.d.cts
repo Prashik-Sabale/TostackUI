@@ -45,6 +45,8 @@ export interface ToastOptions {
   actionButtonStyle?: CSSProperties
   cancelButtonStyle?: CSSProperties
   closeButton?: boolean
+  /** Show how long ago the toast appeared: "just now", "1m ago", … Not added to `toast.custom()` toasts. */
+  timestamp?: boolean
   richColors?: boolean
   /** Liquid glass. A `toast.custom()` toast is glass only when this is set on it. */
   glass?: boolean | GlassOptions
@@ -74,6 +76,8 @@ export interface ToastT extends ToastOptions {
   jsx?: ReactNode
   /** Increases on every update of the toast. */
   version: number
+  /** When it appeared or last changed type (ms since epoch). */
+  createdAt: number
   /** `false` while shown; how it was closed once it starts leaving. */
   dismissed: false | 'auto' | 'manual'
 }
@@ -116,6 +120,7 @@ export interface ToastClassNames {
   actionButton?: string
   cancelButton?: string
   closeButton?: string
+  timestamp?: string
   progress?: string
 }
 
@@ -128,6 +133,8 @@ export interface ToasterProps {
   /** Always show toasts expanded instead of stacked. */
   expand?: boolean
   closeButton?: boolean
+  /** Show how long ago each toast appeared: "just now", "1m ago", … Default false. */
+  timestamp?: boolean
   /** How many toasts are visible at once. Default 3. */
   visibleToasts?: number
   /** Default duration in ms. Default 4000. */
@@ -151,6 +158,7 @@ export interface ToasterProps {
     style?: CSSProperties
     duration?: number
     closeButton?: boolean
+    timestamp?: boolean
     glass?: boolean | GlassOptions
     sound?: ToastSound
     classNames?: ToastClassNames

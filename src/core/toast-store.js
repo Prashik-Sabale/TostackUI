@@ -33,9 +33,14 @@ export function createToastStore() {
       const existing = toasts.find((toast) => toast.id === data.id)
 
       if (existing && !existing.dismissed) {
-        toasts = toasts.map((toast) => (toast.id === data.id ? { ...toast, ...data, version } : toast))
+        // A new type (loading -> success) is news, so its age starts over; a progress update is not.
+        const createdAt = existing.type === data.type ? existing.createdAt : Date.now()
+        toasts = toasts.map((toast) => (toast.id === data.id ? { ...toast, ...data, version, createdAt } : toast))
       } else {
-        toasts = [...toasts.filter((toast) => toast.id !== data.id), { ...data, version, dismissed: false }]
+        toasts = [
+          ...toasts.filter((toast) => toast.id !== data.id),
+          { ...data, version, createdAt: Date.now(), dismissed: false },
+        ]
       }
       emit()
     },
